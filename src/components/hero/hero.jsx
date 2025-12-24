@@ -26,7 +26,7 @@ const Hero = () => {
       action: "click",
       label: "register",
     });
-    window.open("https://forms.gle/mqHSf1kpoTUiMURH6"); //google-form-link
+    window.open(""); //google-form-link
   };
   const handleCardClicks = (card) => {
     ReactGA.event({

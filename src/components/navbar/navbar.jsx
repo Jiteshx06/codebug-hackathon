@@ -8,8 +8,16 @@ import {
 import { SocialIcon } from "react-social-icons";
 import { ReactComponent as Grid } from "../../assets/navgrid.svg";
 import ReactGA from "react-ga";
+import { motion, useScroll, useSpring } from "framer-motion";
 
 const Navbar = () => {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
   const handleInsta = () => {
     ReactGA.event({
       category: "Social Icon",
@@ -84,7 +92,7 @@ const Navbar = () => {
   };
   return (
     <React.Fragment>
-      <div className="parent">
+      <div className="parent sticky top-0 z-50">
         <div className="components">
           <div className="title" onClick={() => window.open("/", "_self")}>
             <img src="/images/codebug.jpg" className="logo" alt="Logo" />
@@ -157,8 +165,12 @@ const Navbar = () => {
             </h2>
           </div>
         </div>
+        <motion.div
+          className="progress-bar h-[5px] bg-[#6a5acd] origin-[0%]"
+          style={{ scaleX }}
+        />
       </div>
-      <div className="main-navbar-mobile">
+      <div className="main-navbar-mobile sticky top-0 z-50">
         <div className="parent-navbar-mobile">
           <div className="components-mobile">
             <div
@@ -180,6 +192,10 @@ const Navbar = () => {
               onClick={handleNavMenuClick}
             />
           </div>
+          <motion.div
+            className="progress-bar-mobile h-[3px] bg-[#6a5acd] origin-[0%]"
+            style={{ scaleX }}
+          />
           <div className="navbar-open navbar-close-mobile">
             <ul>
               <li>

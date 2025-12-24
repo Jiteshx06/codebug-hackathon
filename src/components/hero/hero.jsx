@@ -1,11 +1,13 @@
 import "./hero.css";
-import React, { useEffect, useState, useMemo } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import ReactGA from "react-ga";
 import KeyboardDoubleArrowRightSharpIcon from "@mui/icons-material/KeyboardDoubleArrowRightSharp";
+import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import VanillaTilt from "vanilla-tilt";
 import Agenda from "./agenda";
 import Schedule from "./schedule";
 import Sponsors from "./sponsors";
+import Coordinators from "./coordinators"; // Importing the new component
 import { Footer } from "../";
 import { ReactComponent as Calender } from "../../assets/calender.svg";
 import { ReactComponent as Info } from "../../assets/info.svg";
@@ -13,14 +15,18 @@ import { ReactComponent as Location } from "../../assets/location.svg";
 import { ReactComponent as ArrowRightWhite } from "../../assets/arrow-right-white.svg";
 import { ReactComponent as ArrowRightBlack } from "../../assets/arrow-right-black.svg";
 
-const hero = () => {
+const Hero = () => {
+  const { scrollY } = useScroll();
+  const y1 = useTransform(scrollY, [0, 500], [0, 200]);
+  const y2 = useTransform(scrollY, [0, 500], [0, -100]);
+
   const handleRegisterClick = () => {
     ReactGA.event({
       category: "Button",
       action: "click",
       label: "register",
     });
-    window.open("https://forms.gle/mqHSf1kpoTUiMURH6");
+    window.open("https://forms.gle/mqHSf1kpoTUiMURH6"); //google-form-link
   };
   const handleCardClicks = (card) => {
     ReactGA.event({
@@ -40,9 +46,9 @@ const hero = () => {
     const countDate = new Date("September 8, 2023 10:00:00").getTime();
     const now = new Date().getTime();
     const diff = countDate - now;
-    {
-      if (now > countDate) return;
-    }
+
+    if (diff < 0) return;
+
     const second = 1000;
     const minute = second * 60;
     const hour = minute * 60;
@@ -53,24 +59,13 @@ const hero = () => {
     var textMinute = Math.floor((diff % hour) / minute);
     var textSecond = Math.floor((diff % minute) / second);
 
-    if (textDay.toString().length == 1) {
-      textDay = `0${textDay}`;
-    }
-    if (textHour.toString().length == 1) {
-      textHour = `0${textHour}`;
-    }
-    if (textMinute.toString().length == 1) {
-      textMinute = `0${textMinute}`;
-    }
-    if (textSecond.toString().length == 1) {
-      textSecond = `0${textSecond}`;
-    }
+    const pad = (num) => num.toString().padStart(2, "0");
 
     setCountdown({
-      days: textDay,
-      hours: textHour,
-      minutes: textMinute,
-      seconds: textSecond,
+      days: pad(textDay),
+      hours: pad(textHour),
+      minutes: pad(textMinute),
+      seconds: pad(textSecond),
     });
   };
 
@@ -88,11 +83,39 @@ const hero = () => {
       clearInterval(interval);
     };
   }, []);
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { y: 20, opacity: 0 },
+    visible: {
+      y: 0,
+      opacity: 1,
+      transition: {
+        type: "spring",
+        stiffness: 100,
+        damping: 10,
+      },
+    },
+  };
+
   return (
     <React.Fragment>
-      <div className="parent_hero">
-        {/* <div className="progress_bar"></div> */}
-        <div className=" tag-hero-mobile">
+      <div className="parent_hero overflow-hidden">
+        <motion.div
+          initial={{ opacity: 0, y: -50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="tag-hero-mobile"
+        >
           <img
             src="/images/codebug.jpg"
             alt="codebug logo"
@@ -100,10 +123,7 @@ const hero = () => {
             className="hero-srm-logo"
           />
           <div className="tag">
-            <div>
-              {/* <div>Celebrating 25</div>
-              <span>th</span> */}
-            </div>
+            <div></div>
             Sahyog College
           </div>
           <img
@@ -112,38 +132,51 @@ const hero = () => {
             width="60vw"
             className="hero-srmvec-logo"
           />
-        </div>
+        </motion.div>
 
         {/* ----------------------- Page 1 ------------------------- */}
-        <section className="column">
+        <section className="column relative z-10">
           <div className="left_side">
-            <div className="curve"></div>
+            <motion.div
+              style={{ y: y1 }}
+              className="curve absolute z-[-1]"
+            ></motion.div>
 
-            <div className="title1">
-              <span className="hackathon"> {"CODEBUG"}</span>
+            <motion.div
+              initial="hidden"
+              animate="visible"
+              variants={containerVariants}
+              className="title1"
+            >
+              <motion.span variants={itemVariants} className="hackathon">
+                {"CODEBUG"}
+              </motion.span>
               <br />
-              {/* <p className="tag1"> A National Level 24 Hour Hackathon</p> */}
-              {/* <span className="hackathon">Hackathon</span> */}
-              <p className="description">
-                National <span> Level 24 hour Hackathon </span>
+              <motion.p variants={itemVariants} className="description">
+                Inter-College <span> 16 hour Hackathon </span>
                 showcasing innovative solutions
                 <br /> and tech talents from across the country
-              </p>
-            </div>
+              </motion.p>
+            </motion.div>
 
-            <div className="register_now" onClick={handleRegisterClick}>
+            <motion.div
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              transition={{ delay: 0.5, type: "spring" }}
+              className="register_now"
+              onClick={handleRegisterClick}
+            >
               <div>
                 <a>REGISTER NOW </a>
               </div>
               <div>
-                {" "}
                 <KeyboardDoubleArrowRightSharpIcon style={{ fontSize: 35 }} />
               </div>
-            </div>
+            </motion.div>
+
             <div className="countdown-main">
-              {/* <h2 className="countdown-text">
-            Join us for the ultimate coding extravaganza!
-          </h2> */}
               <div className="countdown anim">
                 <div className="day-card anim">
                   <h3 className="day">{countdown.days}</h3>
@@ -168,10 +201,19 @@ const hero = () => {
             </div>
           </div>
 
-          <div className="right_side">
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+            className="right_side"
+          >
             {/* -------------------------- Column 1 * ---------------------------------- */}
 
-            <div className="col1 animated-div">
+            <motion.div
+              variants={itemVariants}
+              whileHover={{ scale: 1.02, y: -5 }}
+              className="col1"
+            >
               <h3 className="text">
                 <div>
                   <div>
@@ -190,9 +232,14 @@ const hero = () => {
               <p className="text3" onClick={() => handleCardClicks("/events")}>
                 Events <ArrowRightWhite className="arrow-right-icon" />
               </p>
-            </div>
+            </motion.div>
+
             {/* -------------------------- Column 2 * ---------------------------------- */}
-            <div className="col2 animated-div">
+            <motion.div
+              variants={itemVariants}
+              whileHover={{ scale: 1.02, y: -5 }}
+              className="col2"
+            >
               <h3 className="text4">
                 Information Details <Info className="info-icon" />
               </h3>
@@ -204,9 +251,13 @@ const hero = () => {
                 Judge Panel
                 <ArrowRightWhite className="arrow-right-icon" />
               </p>
-            </div>
+            </motion.div>
             {/* -------------------------- Column 3 * ---------------------------------- */}
-            <div className="col3 animated-div">
+            <motion.div
+              variants={itemVariants}
+              whileHover={{ scale: 1.02, y: -5 }}
+              className="col3"
+            >
               <div className="flex justify-items-start">
                 <h3 className="text7">Problem Statements</h3>
               </div>
@@ -216,10 +267,12 @@ const hero = () => {
               <p className="text9" onClick={() => handleCardClicks("/set2")}>
                 Collection 2 <ArrowRightBlack className="arrow-right-icon" />
               </p>
-            </div>
+            </motion.div>
             {/* -------------------------- Column 4  ---------------------------------- */}
-            <div
-              className="col4 animated-div"
+            <motion.div
+              variants={itemVariants}
+              whileHover={{ scale: 1.02, y: -5 }}
+              className="col4"
               onClick={() =>
                 window.open(
                   "https://www.google.com/maps/place/Sahyog+College+of+Hotel+%26+Tourism+Management+College+in+Thane+%7C+Tourism+%26+Aviation+Management+%7C+BA+Travel+%26+Tourism+College/@19.1944192,72.9751948,828m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3be7b93b00000001:0xdb2b2d6c931de5d4!8m2!3d19.1944142!4d72.9777697!16s%2Fg%2F11t_ltm3f1?entry=tts&g_ep=EgoyMDI1MDEyOS4xIPu8ASoASAFQAw%3D%3D"
@@ -233,17 +286,17 @@ const hero = () => {
                 <p className="text-white pt-[2vh] text-[1vw] venue-text-mobile">
                   Sahyog College of Management Studies
                 </p>
-                {/* <p className="text-white  text-[0.8vw] ">
-                  National Highway 45, Potheri, SRM Nagar, Kattankulathur, Tamil
-                  Nadu - 603203
-                </p> */}
                 <div className="round"></div>
               </div>
-            </div>
+            </motion.div>
             {/* -------------------------- Column 5  ---------------------------------- */}
             <div className="col5 "></div>
             {/* -------------------------- Column 6  ---------------------------------- */}
-            <div className="col6 animated-div">
+            <motion.div
+              variants={itemVariants}
+              whileHover={{ scale: 1.02, y: -5 }}
+              className="col6"
+            >
               <h3 className="text13">
                 Organized By
                 <div className="flex justify-center items-center gap-1"></div>
@@ -253,8 +306,8 @@ const hero = () => {
                 <p className="text15">Cultural Committee</p>
                 <div className="round2"></div>
               </div>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </section>
         {/* -------------------------- Page 2 -------------------------- */}
       </div>
@@ -263,9 +316,11 @@ const hero = () => {
       <Schedule />
       <div className="bg-sep"></div>
       <Sponsors />
+      <div className="bg-sep"></div>
+      <Coordinators />
       <Footer />
     </React.Fragment>
   );
 };
 
-export default hero;
+export default Hero;

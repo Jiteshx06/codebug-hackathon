@@ -1,8 +1,9 @@
 import React, { useEffect } from "react";
 import ReactGA from "react-ga";
+import { motion } from "framer-motion";
 import "./about.css";
 
-const about = () => {
+const About = () => {
   const handleWebClicks = (webLink) => {
     ReactGA.event({
       category: "Button",
@@ -11,59 +12,86 @@ const about = () => {
     });
     window.open(webLink);
   };
+
   useEffect(() => {
     document.title = "About Us";
-    const observer = new IntersectionObserver(
-      (entryies) => {
-        entryies.forEach((entry) => {
-          if (entry.isIntersecting) {
-            if (entry.target.id == "about-left")
-              entry.target.classList.add("aboutScrollAnimateLeft");
-            if (entry.target.id == "about-right")
-              entry.target.classList.add("aboutScrollAnimateRight");
-          }
-        });
-      },
-      {
-        threshold: 1,
-      }
-    );
-    const divs = document.querySelectorAll(
-      ".foundation-title,.foundation-description,.about-srmvec-title,.about-srmvec-description,.about-csi-title,.about-csi-description"
-    );
-    divs.forEach((div) => observer.observe(div));
-  });
+  }, []);
+
+  const slideLeft = {
+    hidden: { x: -100, opacity: 0 },
+    visible: {
+      x: 0,
+      opacity: 1,
+      transition: { duration: 0.8, type: "spring", bounce: 0.4 },
+    },
+  };
+
+  const slideRight = {
+    hidden: { x: 100, opacity: 0 },
+    visible: {
+      x: 0,
+      opacity: 1,
+      transition: { duration: 0.8, type: "spring", bounce: 0.4 },
+    },
+  };
 
   return (
     <React.Fragment>
-      <div id="about" className="parent-about">
-        <h1 className="about-title">About Us</h1>
+      <div id="about" className="parent-about overflow-x-hidden">
+        <motion.h1
+          initial={{ opacity: 0, y: -50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1 }}
+          className="about-title"
+        >
+          About Us
+        </motion.h1>
+
         <div className="foundation">
-          <div className="foundation-title " id="about-right">
-
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={slideRight}
+            className="foundation-title"
+          >
             ABOUT HACKATHON
-
-          </div>
-          <div className="foundation-description" id="about-left">
+          </motion.div>
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={slideLeft}
+            className="foundation-description"
+          >
             Sahyog College organizes CodeBug Hackathon, a competitive coding and
             development event where students showcase their problem-solving skills,
             creativity, and teamwork. Participants collaborate to build
             innovative tech solutions within a set timeframe, competing for
             prizes and recognition. The event fosters learning, networking, and
             hands-on experience in real-world coding challenges.
-          </div>
+          </motion.div>
         </div>
 
         <div className="srmvec">
-          <div
-            className="about-srmvec-title "
-            id="about-left"
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={slideLeft}
+            className="about-srmvec-title"
             onClick={() => handleWebClicks("https://sahyogcollege.com/")}
           >
-
             ABOUT US
-          </div>
-          <div className="about-srmvec-description" id="about-right">
+          </motion.div>
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={slideRight}
+            className="about-srmvec-description"
+          >
             Sahyog College of Management Studies is a leading Hospitality,
             Information Technology and Business Management College with over
             20,000 students graduated and today are successful professionals in
@@ -78,18 +106,25 @@ const about = () => {
             (2018). • Sahyog College of Management Studies ranked 2nd, as the
             best College in Thane city in Digithane event, December 2018. • Top
             in Placement, Domestic and International.
-          </div>
+          </motion.div>
         </div>
         <div className="csi">
-          <div
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={slideRight}
             className="about-csi-title"
-            id="about-right"
-
           >
-
             ABOUT COLLEGE
-          </div>
-          <div className="about-csi-description" id="about-left">
+          </motion.div>
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={slideLeft}
+            className="about-csi-description"
+          >
             IQAC Channelizes and encourages institutions to make efforts for
             academic excellence by internalizing and institutionalizing quality
             enhancement. It lays more emphasis on the participation and
@@ -106,11 +141,11 @@ const about = () => {
             the students, as well as to provide a platform for them, to display
             and utilize the best of their abilities and talent in nation-building.
             In this endeavor, IQAC plays the role of a 'Torch-Bearer'.
-          </div>
+          </motion.div>
         </div>
       </div>
     </React.Fragment>
   );
 };
 
-export default about;
+export default About;

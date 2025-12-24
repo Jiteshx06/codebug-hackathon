@@ -3,8 +3,8 @@ export const contacts = [
         name: "Sahil Hode",
         position: "Technical coordinator",
         image: "/images/",
-        phone: "",
-        email: "",
+        phone: "8652601566",
+        email: "sahilhode67@gmail.com",
         uniqueId: 1
     },
     {

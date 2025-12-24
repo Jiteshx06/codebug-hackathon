@@ -317,7 +317,7 @@ const Hero = () => {
       <div className="bg-sep"></div>
       <Sponsors />
       <div className="bg-sep"></div>
-      <Coordinators />
+
       <Footer />
     </React.Fragment>
   );

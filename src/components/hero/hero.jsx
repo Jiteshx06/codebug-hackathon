@@ -43,7 +43,7 @@ const Hero = () => {
     seconds: 0,
   });
   const handleCountdown = () => {
-    const countDate = new Date("September 8, 2023 10:00:00").getTime();
+    const countDate = new Date("februray 28, 2026 10:00:00").getTime();
     const now = new Date().getTime();
     const diff = countDate - now;
 
@@ -149,7 +149,7 @@ const Hero = () => {
               className="title1"
             >
               <motion.span variants={itemVariants} className="hackathon">
-                {"CODEBUG"}
+                {"CODEBUG Hackathon"}
               </motion.span>
               <br />
               <motion.p variants={itemVariants} className="description">

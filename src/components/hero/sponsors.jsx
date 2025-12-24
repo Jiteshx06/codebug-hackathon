@@ -9,6 +9,18 @@ const sponsors = () => {
   return (
     <React.Fragment>
       <div className="parent-sponsors">
+        <h1 className="sponsors-title">
+          Sponsor
+          <img src="/images/rrr.webp" alt="arrow-logo" />
+        </h1>
+        <div className="sponsors-container">
+          <div className="sponsors-border">
+            <h1 className="sponsor-title" style={{ fontSize: "2vw" }}>
+              Sponsor Logo Here
+            </h1>
+            <LaunchLink className="link-launch-icon" />
+          </div>
+        </div>
         <Faqs />
         <Contact />
         <Convener />

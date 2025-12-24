@@ -1,28 +1,24 @@
 import "./schedule.css";
-import React, { useEffect } from "react";
+import React, { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 
-const schedule = () => {
-  useEffect(() => {
-    const callback = (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("timelineAnimation");
-          document
-            .querySelectorAll(".container, .container-mobile")
-            .forEach((container) =>
-              container.classList.add("timelineAnimationContainer")
-            );
-        }
-      });
-    };
+const Schedule = () => {
+  const desktopRef = useRef(null);
+  const mobileRef = useRef(null);
 
-    const options = {
-      threshold: 0.2,
-    };
-    const observer = new IntersectionObserver(callback, options);
-    const divs = document.querySelectorAll("#timeline");
-    divs.forEach((div) => observer.observe(div));
+  const { scrollYProgress: desktopScroll } = useScroll({
+    target: desktopRef,
+    offset: ["start center", "end center"],
   });
+
+  const { scrollYProgress: mobileScroll } = useScroll({
+    target: mobileRef,
+    offset: ["start center", "end center"],
+  });
+
+  const desktopLineScale = useTransform(desktopScroll, [0, 1], [0, 1]);
+  const mobileLineScale = useTransform(mobileScroll, [0, 1], [0, 1]);
+
   return (
     <React.Fragment>
       <div className="mainSchedule" id="schedule">
@@ -31,8 +27,24 @@ const schedule = () => {
             <img src="/images/rrr.webp" alt="arrow-logo" />
             Schedule
           </div>
-          <div className="timeline" id="timeline">
-            <div className="container" id="timeline-container">
+          <div className="timeline" id="timeline" ref={desktopRef}>
+            {/* Static Track Line */}
+            <div className="timeline-track" />
+
+            {/* Animated Progress Line */}
+            <motion.div
+              className="timeline-progress"
+              style={{ scaleY: desktopLineScale }}
+            />
+
+            <motion.div
+              initial={{ opacity: 0, x: -100 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="container"
+              id="timeline-container"
+            >
               <h2 className="date">
                 <div>
                   Feb
@@ -50,8 +62,14 @@ const schedule = () => {
                 solutions
               </p>
               <span className="circle"></span>
-            </div>
-            <div className="container ">
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, x: 100 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="container "
+            >
               <h2 className="container-title">PPT Submission</h2>
               <h1 className="date">
                 <div>
@@ -66,14 +84,20 @@ const schedule = () => {
                 </div>
               </h1>
               <p className="container-description">
-                Submit your ppt and be a part of the forefront of
-                innovation! We invite you to share your groundbreaking ideas and
-                research at our esteemed hackathon event. This is your
-                opportunity to present your unique insights and solutions 🚀👩‍💻
+                Submit your ppt and be a part of the forefront of innovation! We
+                invite you to share your groundbreaking ideas and research at
+                our esteemed hackathon event. This is your opportunity to
+                present your unique insights and solutions 🚀👩‍💻
               </p>
               <span className="circle"></span>
-            </div>
-            <div className="container ">
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, x: -100 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="container "
+            >
               <h1 className="date">
                 <div>
                   Feb
@@ -92,8 +116,14 @@ const schedule = () => {
                 days prior.
               </p>
               <span className="circle"></span>
-            </div>
-            <div className="container ">
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, x: 100 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="container "
+            >
               <h2 className="container-title">Finalists Announcements</h2>
               <h1 className="date">
                 <div>
@@ -111,9 +141,15 @@ const schedule = () => {
                 teams to move forward to the final round
               </p>
               <span className="circle"></span>
-            </div>
+            </motion.div>
 
-            <div className="container ">
+            <motion.div
+              initial={{ opacity: 0, x: -100 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="container "
+            >
               <h2 className="container-title">Hackathon Finale</h2> <br />
               <h1 className="date">
                 <div>
@@ -134,8 +170,14 @@ const schedule = () => {
                 ingenious minds will showcase their remarkable solutions.
               </p>
               <span className="circle"></span>
-            </div>
-            <div className="container ">
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, x: 100 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="container "
+            >
               <h2 className="container-title">Award Ceremony</h2>
               <h1 className="date">
                 <div>
@@ -153,7 +195,7 @@ const schedule = () => {
                 celebrations.
               </p>
               <span className="circle"></span>
-            </div>
+            </motion.div>
           </div>
         </div>
       </div>
@@ -163,8 +205,24 @@ const schedule = () => {
             <img src="/images/rrr.webp" alt="arrow-logo" />
             Schedule
           </div>
-          <div className="timeline-mobile" id="timeline">
-            <div className="container-mobile" id="timeline-container">
+          <div className="timeline-mobile" id="timeline" ref={mobileRef}>
+            {/* Static Track Line Mobile */}
+            <div className="timeline-track-mobile" />
+
+            {/* Animated Progress Line Mobile */}
+            <motion.div
+              className="timeline-progress-mobile"
+              style={{ scaleY: mobileLineScale }}
+            />
+
+            <motion.div
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="container-mobile"
+              id="timeline-container"
+            >
               <h2 className="container-title-mobile">Registration opens</h2>{" "}
               <h2 className="date-mobile">
                 <div>
@@ -182,8 +240,15 @@ const schedule = () => {
                 solutions
               </p>
               <span className="circle-mobile"></span>
-            </div>
-            <div className="container-mobile" id="timeline-container">
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="container-mobile"
+              id="timeline-container"
+            >
               <h2 className="container-title-mobile">PPT Submission</h2>
               <h1 className="date-mobile">
                 {" "}
@@ -199,14 +264,20 @@ const schedule = () => {
                 </div>
               </h1>
               <p className="container-description-mobile">
-                Submit your ppt and be a part of the forefront of
-                innovation! We invite you to share your groundbreaking ideas and
-                research at our esteemed hackathon event. This is your
-                opportunity to present your unique insights and solutions 🚀👩‍💻
+                Submit your ppt and be a part of the forefront of innovation! We
+                invite you to share your groundbreaking ideas and research at
+                our esteemed hackathon event. This is your opportunity to
+                present your unique insights and solutions 🚀👩‍💻
               </p>
               <span className="circle-mobile "></span>
-            </div>
-            <div className="container-mobile ">
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="container-mobile "
+            >
               <h2 className="container-title-mobile">Round 1</h2>
               <h1 className="date-mobile">
                 <div>
@@ -225,8 +296,14 @@ const schedule = () => {
                 days prior.
               </p>
               <span className="circle-mobile"></span>
-            </div>
-            <div className="container-mobile">
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="container-mobile"
+            >
               <h2 className="container-title-mobile">Finalists Announcements</h2>
               <h1 className="date-mobile">
                 <div>
@@ -244,8 +321,14 @@ const schedule = () => {
                 teams to move forward to the final round
               </p>
               <span className="circle-mobile"></span>
-            </div>
-            <div className="container-mobile ">
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="container-mobile "
+            >
               <h2 className="container-title-mobile">Hackathon Finale</h2>{" "}
               <br />
               <h1 className="date-mobile">
@@ -267,8 +350,14 @@ const schedule = () => {
                 ingenious minds will showcase their remarkable solutions.
               </p>
               <span className="circle-mobile"></span>
-            </div>
-            <div className="container-mobile ">
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="container-mobile "
+            >
               <h2 className="container-title-mobile">Award Ceremony</h2>
               <h1 className="date-mobile">
                 <div>
@@ -286,7 +375,7 @@ const schedule = () => {
                 celebrations.
               </p>
               <span className="circle-mobile"></span>
-            </div>
+            </motion.div>
           </div>
         </div>
       </div>
@@ -294,4 +383,4 @@ const schedule = () => {
   );
 };
 
-export default schedule;
+export default Schedule;

@@ -37,7 +37,7 @@ async function generateSitemap() {
     encoding: "utf-8",
   });
 
-  const writeStream = createWriteStream("./public/sitemap.xml");
+  const writeStream = createWriteStream("../public/sitemap.xml");
   writeStream.write(sitemapXml);
   writeStream.end();
 }

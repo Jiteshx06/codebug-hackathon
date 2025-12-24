@@ -29,7 +29,7 @@ const about = () => {
       }
     );
     const divs = document.querySelectorAll(
-      ".foundation-title,.foundation-description,.about-srmvec-title,.about-srmvec-description,.about-csi-title,.about-csi-description,.about-whitehatians-title,.about-whitehatians-description"
+      ".foundation-title,.foundation-description,.about-srmvec-title,.about-srmvec-description,.about-csi-title,.about-csi-description"
     );
     divs.forEach((div) => observer.observe(div));
   });
@@ -40,17 +40,9 @@ const about = () => {
         <h1 className="about-title">About Us</h1>
         <div className="foundation">
           <div className="foundation-title " id="about-right">
-            {/* <img
-              src="/images/srm.webp"
-              alt="srm logo"
-              className="about-srm-logo"
-            /> */}
+
             ABOUT HACKATHON
-            {/* <img
-              src="/images/srmvec.webp"
-              alt="srmvec logo"
-              className="about-srmvec-logo"
-            /> */}
+
           </div>
           <div className="foundation-description" id="about-left">
             Sahyog College organizes CodeBug Hackathon, a competitive coding and
@@ -68,11 +60,7 @@ const about = () => {
             id="about-left"
             onClick={() => handleWebClicks("https://sahyogcollege.com/")}
           >
-            {/* <img
-              className="about-srmvec-logo"
-              src="/images/srmvec.webp"
-              alt="srmvec logo"
-            /> */}
+
             ABOUT US
           </div>
           <div className="about-srmvec-description" id="about-right">
@@ -96,13 +84,9 @@ const about = () => {
           <div
             className="about-csi-title"
             id="about-right"
-          // onClick={() => handleWebClicks("http://www.csi-kancheepuram.org/")}
+
           >
-            {/* <img
-              className="about-csi-logo"
-              src="/images/csi1.webp"
-              alt="csi logo"
-            /> */}
+
             ABOUT COLLEGE
           </div>
           <div className="about-csi-description" id="about-left">

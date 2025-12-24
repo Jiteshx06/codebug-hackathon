@@ -3,7 +3,7 @@ import "./navbar.css";
 import {
   InstagramOutlined,
   InstagramFilled,
-  FacebookFilled,
+
 } from "@ant-design/icons";
 import { SocialIcon } from "react-social-icons";
 import { ReactComponent as Grid } from "../../assets/navgrid.svg";
@@ -24,37 +24,19 @@ const Navbar = () => {
       action: "click",
       label: "Instagram",
     });
-    window.open("https://www.instagram.com/srmveccsisb");
-    window.open("https://www.instagram.com/whitehatians");
+    window.open("https://www.instagram.com/sahyog_college_it?igsh=MXc2YWFjYzR3MGV5Yg==");
   };
-  const handleFb = () => {
-    ReactGA.event({
-      category: "Social Icon",
-      action: "click",
-      label: "Facebook",
-    });
-    window.open("https://www.facebook.com/srmveccsisb");
-    window.open("https://www.facebook.com/@whitehatians");
-  };
+
   const handleYt = () => {
     ReactGA.event({
       category: "Social Icon",
       action: "click",
       label: "Youtube",
     });
-    window.open("https://www.youtube.com/@SRMVECCSIAN");
-    window.open("https://www.youtube.com/@whitehatians");
+    window.open("https://www.youtube.com/@SahyogCollege");
   };
 
-  const handleDiscord = () => {
-    ReactGA.event({
-      category: "Social Icon",
-      action: "click",
-      label: "Youtube",
-    });
 
-    window.open("https://discord.gg/w77zzjVkEB?event=1141717757382107197");
-  };
   const handleRegisterClick = () => {
     ReactGA.event({
       category: "Button",
@@ -108,16 +90,7 @@ const Navbar = () => {
                   }}
                 />
               </div>
-              <div className="fb">
-                <SocialIcon
-                  onClick={handleFb}
-                  network="facebook"
-                  style={{
-                    height: "3vw",
-                    width: "3vw",
-                  }}
-                />
-              </div>
+
 
               <div className="yt">
                 <SocialIcon
@@ -129,16 +102,7 @@ const Navbar = () => {
                   }}
                 />
               </div>
-              <div className="discord-icon">
-                <SocialIcon
-                  onClick={handleDiscord}
-                  network="discord"
-                  style={{
-                    height: "3vw",
-                    width: "3vw",
-                  }}
-                />
-              </div>
+
             </div>
           </div>
 

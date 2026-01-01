@@ -232,13 +232,13 @@ const Register = () => {
             <img
                 src="/gifs/owl.gif"
                 alt="Pixel Owl"
-                className="absolute top-10 right-10 w-32 md:w-40 z-10 pointer-events-none"
+                className="absolute top-4 right-4 w-24 md:top-10 md:right-10 md:w-40 z-10 pointer-events-none"
                 style={{ imageRendering: "pixelated", transform: "scaleX(-1)" }}
             />
             <img
                 src="/gifs/rabbit.gif"
                 alt="Pixel Rabbit"
-                className="absolute bottom-10 left-10 w-32 md:w-40 z-10 pointer-events-none"
+                className="absolute bottom-4 left-4 w-24 md:bottom-10 md:left-10 md:w-40 z-10 pointer-events-none"
                 style={{ imageRendering: "pixelated" }}
             />
 

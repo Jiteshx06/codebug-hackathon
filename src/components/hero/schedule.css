@@ -36,6 +36,8 @@
   display: flex;
   align-items: center;
   gap: 2vw;
+  color: white;
+  text-shadow: 6px 6px 0px #a9e93f;
 }
 
 .schedule-title::after {
@@ -234,6 +236,8 @@
   font-family: "Press Start 2P", cursive;
   font-weight: 800;
   margin-left: 15vw;
+  color: white;
+  text-shadow: 6px 6px 0px #a9e93f;
 }
 
 .schedule-title-mobile::after {

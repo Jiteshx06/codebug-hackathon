@@ -339,9 +339,9 @@ const Hero = () => {
         </section>
         {/* -------------------------- Page 2 -------------------------- */}
       </div>
-      <Agenda />
-      <div className="bg-sep"></div>
       <div className="content-background">
+        <Agenda />
+        <div className="bg-sep"></div>
         <Schedule />
         <div className="bg-sep"></div>
         <Sponsors />

@@ -7,5 +7,6 @@ export { default as Set2 } from "./projects/set2.jsx";
 export { default as Judges } from "./judges/judges.jsx";
 export { default as Navbar } from "./navbar/navbar.jsx";
 export { default as About } from "./about/about.jsx";
+export { default as Register } from "./register/register.jsx";
 
 

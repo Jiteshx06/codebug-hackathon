@@ -11,7 +11,9 @@ import {
   Set1,
   Set2,
   Judges,
+
   About,
+  Register,
 
 
 } from "./components";
@@ -92,6 +94,15 @@ ReactDOM.createRoot(document.getElementById("root")).render(
             <div>
               <Navbar />
               <Judges />
+            </div>
+          }
+        />
+        <Route
+          path="/register"
+          element={
+            <div>
+              <Navbar />
+              <Register />
             </div>
           }
         />

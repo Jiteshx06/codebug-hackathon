@@ -1,4 +1,5 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import "./navbar.css";
 import {
   InstagramOutlined,
@@ -11,6 +12,7 @@ import ReactGA from "react-ga";
 import { motion, useScroll, useSpring } from "framer-motion";
 
 const Navbar = () => {
+  const navigate = useNavigate();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 100,
@@ -43,7 +45,7 @@ const Navbar = () => {
       action: "click",
       label: "register",
     });
-    window.open("https://forms.gle/mqHSf1kpoTUiMURH6");
+    navigate("/register");
   };
   const handleScroll = (id) => {
     ReactGA.event({
@@ -146,7 +148,7 @@ const Navbar = () => {
             </div>
             <div className="last-mobile">
               <h2 className="register-mobile">
-                <a href="https://forms.gle/mqHSf1kpoTUiMURH6" target="_blank">
+                <a onClick={() => navigate("/register")} className="cursor-pointer">
                   Register
                 </a>
               </h2>

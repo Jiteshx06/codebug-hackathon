@@ -1,5 +1,6 @@
 import "./hero.css";
 import React, { useEffect, useState, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 import ReactGA from "react-ga";
 import KeyboardDoubleArrowRightSharpIcon from "@mui/icons-material/KeyboardDoubleArrowRightSharp";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
@@ -16,6 +17,7 @@ import { ReactComponent as ArrowRightWhite } from "../../assets/arrow-right-whit
 import { ReactComponent as ArrowRightBlack } from "../../assets/arrow-right-black.svg";
 
 const Hero = () => {
+  const navigate = useNavigate();
   const { scrollY } = useScroll();
   const y1 = useTransform(scrollY, [0, 500], [0, 200]);
   const y2 = useTransform(scrollY, [0, 500], [0, -100]);
@@ -26,7 +28,7 @@ const Hero = () => {
       action: "click",
       label: "register",
     });
-    window.open(""); //google-form-link
+    navigate("/register");
   };
   const handleCardClicks = (card) => {
     ReactGA.event({

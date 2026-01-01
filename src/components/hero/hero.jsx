@@ -341,12 +341,13 @@ const Hero = () => {
       </div>
       <Agenda />
       <div className="bg-sep"></div>
-      <Schedule />
-      <div className="bg-sep"></div>
-      <Sponsors />
-      <div className="bg-sep"></div>
-
-      <Footer />
+      <div className="content-background">
+        <Schedule />
+        <div className="bg-sep"></div>
+        <Sponsors />
+        <div className="bg-sep"></div>
+        <Footer />
+      </div>
     </React.Fragment>
   );
 };

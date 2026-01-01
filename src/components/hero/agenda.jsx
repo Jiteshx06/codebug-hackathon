@@ -1,54 +1,64 @@
-import React, { useEffect, useRef, useState } from "react";
-import Lottie from "lottie-react";
+import React from "react";
+import { motion } from "framer-motion";
 import "./agenda.css";
-import animationData from "../../assets/mic.json";
 
-const section2 = () => {
-  useEffect(() => {
-    const callback = (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          if (entry.target.id == "agenda-left")
-            entry.target.classList.add("agendaScrollAnimateLeft");
-          if (entry.target.id == "agenda-right")
-            entry.target.classList.add("agendaScrollAnimateRight");
-        }
-      });
-    };
+const Agenda = () => {
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.2, // Stagger effect
+      },
+    },
+  };
 
-    const options = {
-      threshold: 0.5,
-    };
-    const observer = new IntersectionObserver(callback, options);
-    const divs = document.querySelectorAll(
-      ".about-vision-title,.about-vision-description,.about-mission-title,.about-mission-description"
-    );
-    divs.forEach((div) => observer.observe(div));
-  });
+  const cardVariants = {
+    hidden: { y: 50, opacity: 0 },
+    visible: {
+      y: 0,
+      opacity: 1,
+      transition: {
+        type: "spring",
+        stiffness: 100,
+        damping: 12,
+      },
+    },
+  };
 
-  const ref = useRef();
   return (
     <React.Fragment>
       <div className="section2">
         <div className="agenda" id="agenda">
-          <div className="title2" style={{ position: 'relative' }}>
+          <div className="title2" style={{ position: "relative" }}>
             <img src="/images/rrr.webp" alt="arrow-logo" />
             <h1 className="title-name">Agenda</h1>
             <img
               src="/gifs/owl.gif"
               alt="Pixel Owl"
               style={{
-                position: 'absolute',
-                top: '40px',
-                right: '-5px',
-                width: '150px',
-                imageRendering: 'pixelated',
-                transform: 'scaleX(-1)'
+                position: "absolute",
+                top: "40px",
+                right: "-5px",
+                width: "150px",
+                imageRendering: "pixelated",
+                transform: "scaleX(-1)",
               }}
             />
           </div>
-          <div className="agenda-cards-row">
-            <div className="agenda-card">
+
+          <motion.div
+            className="agenda-cards-row"
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+          >
+            <motion.div
+              className="agenda-card"
+              variants={cardVariants}
+              whileHover={{ scale: 1.05, transition: { duration: 0.2 } }}
+            >
               <div className="agenda-card-title">What is CodeBug?</div>
               <div className="agenda-card-text">
                 A hackathon is an event where individuals or teams come together
@@ -58,8 +68,13 @@ const section2 = () => {
                 entrepreneurs, and other creative minds to showcase their skills,
                 creativity, and problem-solving abilities.
               </div>
-            </div>
-            <div className="agenda-card">
+            </motion.div>
+
+            <motion.div
+              className="agenda-card"
+              variants={cardVariants}
+              whileHover={{ scale: 1.05, transition: { duration: 0.2 } }}
+            >
               <div className="agenda-card-title">Vision</div>
               <div className="agenda-card-text">
                 Empowering Innovators to Transform Tomorrow. Our hackathon envisions
@@ -69,8 +84,13 @@ const section2 = () => {
                 we ignite a spark that sparks real change. Join us to hack a brighter
                 future.
               </div>
-            </div>
-            <div className="agenda-card">
+            </motion.div>
+
+            <motion.div
+              className="agenda-card"
+              variants={cardVariants}
+              whileHover={{ scale: 1.05, transition: { duration: 0.2 } }}
+            >
               <div className="agenda-card-title">Mission</div>
               <div className="agenda-card-text">
                 Fueling innovation, our hackathon is a nexus of minds reimagining
@@ -79,12 +99,12 @@ const section2 = () => {
                 us to ideate, collaborate, and leave an indelible mark on the
                 tapestry of progress.
               </div>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
       </div>
     </React.Fragment>
   );
 };
 
-export default section2;
+export default Agenda;

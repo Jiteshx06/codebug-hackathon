@@ -21,6 +21,17 @@ const coordinators = () => {
               Developer
             </h1>
           </div>
+          <div className="convener-card">
+            <img
+              className="convener-card-image"
+              src="/images/"
+              alt="Developer Name"
+            />
+            <h1 className="convener-name">Saniya Khan</h1>
+            <h1 className="convener-position">
+              Designer
+            </h1>
+          </div>
         </div>
       </div>
     </React.Fragment>

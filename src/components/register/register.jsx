@@ -8,11 +8,13 @@ const Notification = ({ message, type, onClose }) => (
         initial={{ opacity: 0, y: -50, scale: 0.9 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: -50, scale: 0.9 }}
-        className={`fixed top-10 right-4 z-50 flex items-center gap-3 px-6 py-4 rounded-xl shadow-2xl backdrop-blur-md border border-white/10 ${type === "success" ? "bg-green-500/80 text-white" : "bg-red-500/80 text-white"
+        className={`fixed top-10 right-4 z-50 flex items-center gap-3 px-6 py-4 border-2 shadow-[8px_8px_0_#000000] ${type === "success"
+            ? "bg-[#0b0b1e] border-[#a9e93f] text-[#a9e93f]"
+            : "bg-[#0b0b1e] border-red-500 text-red-500"
             }`}
     >
-        <span className="font-semibold tracking-wide">{message}</span>
-        <button onClick={onClose} className="p-1 hover:bg-white/20 rounded-full transition-colors">
+        <span className="font-['VT323'] text-xl tracking-wide uppercase">{message}</span>
+        <button onClick={onClose} className="p-1 hover:bg-white/10 transition-colors">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="18" y1="6" x2="6" y2="18"></line>
                 <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -27,18 +29,18 @@ const SuccessView = ({ onHome }) => (
         animate={{ opacity: 1, scale: 1 }}
         className="flex flex-col items-center justify-center text-center p-8"
     >
-        <div className="w-24 h-24 bg-green-500 rounded-full flex items-center justify-center mb-6 shadow-2xl shadow-green-500/50">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+        <div className="w-24 h-24 bg-[#a9e93f] flex items-center justify-center mb-6 shadow-[8px_8px_0_white] border-4 border-black">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="black" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
                 <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
         </div>
-        <h2 className="text-3xl font-bold text-white mb-2">Registration Successful!</h2>
-        <p className="text-white/60 mb-8 max-w-md">
+        <h2 className="text-3xl font-bold font-['Press_Start_2P'] text-white mb-4 leading-normal">Registration Successful!</h2>
+        <p className="text-[#a9e93f] font-['VT323'] text-2xl mb-8 max-w-md">
             Your team has been registered successfully. Get ready to hack!
         </p>
         <button
             onClick={onHome}
-            className="px-8 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold transition-all border border-white/10"
+            className="px-8 py-3 bg-[#5c6eea] text-white font-['Press_Start_2P'] text-xs hover:bg-[#4a5bc4] border-2 border-white shadow-[4px_4px_0_white] transition-all active:translate-y-1 active:shadow-none"
         >
             Back to Home
         </button>
@@ -48,17 +50,17 @@ const SuccessView = ({ onHome }) => (
 
 const InputField = ({ label, name, type = "text", value, onChange, error, placeholder }) => (
     <div className="flex flex-col gap-2 mb-4">
-        <label className="text-white text-sm font-semibold tracking-wide ml-1">{label}</label>
+        <label className="text-white text-lg font-['VT323'] tracking-widest ml-1 uppercase">{label}</label>
         <input
             type={type}
             name={name}
             value={value}
             onChange={onChange}
             placeholder={placeholder}
-            className={`w-full bg-white/10 border ${error ? "border-red-500" : "border-white/20"
-                } rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-all duration-300 backdrop-blur-md`}
+            className={`w-full bg-[#1a1a1a] border-2 ${error ? "border-red-500 shadow-[4px_4px_0_#ef4444]" : "border-[#5c6eea] shadow-[4px_4px_0_#5c6eea]"
+                } rounded-none px-4 py-3 text-white font-['VT323'] text-xl placeholder-white/30 focus:outline-none focus:border-[#ce4df0] focus:shadow-[4px_4px_0_#ce4df0] transition-all duration-200`}
         />
-        {error && <span className="text-red-400 text-xs ml-1">{error}</span>}
+        {error && <span className="text-red-400 font-['VT323'] text-sm ml-1 mt-1">* {error}</span>}
     </div>
 );
 
@@ -210,10 +212,35 @@ const Register = () => {
     };
 
     return (
-        <div className="min-h-screen w-full flex items-center justify-center bg-[#151515] relative overflow-hidden py-20 px-4">
-            {/* Background/Gradient Blobs */}
-            <div className="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] rounded-full bg-purple-600/20 blur-[100px]" />
-            <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] rounded-full bg-blue-600/20 blur-[100px]" />
+        <div className="min-h-screen w-full flex items-center justify-center bg-[#030402] relative overflow-hidden py-20 px-4">
+            {/* Background Image with Overlay - Matches Hero Style */}
+            {/* Background Image with Overlay - Optimized */}
+            <div
+                className="absolute inset-0 z-0 pointer-events-none"
+                style={{
+                    backgroundImage: 'url("/images/background.jpg")',
+                    backgroundPosition: "top center",
+                    backgroundRepeat: "repeat-y",
+                    backgroundSize: "100% auto",
+                    opacity: 0.3,
+                    willChange: "transform", // Hint for GPU acceleration
+                    backfaceVisibility: "hidden", // Prevent flickering
+                }}
+            />
+
+            {/* Decorative Pixel GIFs */}
+            <img
+                src="/gifs/owl.gif"
+                alt="Pixel Owl"
+                className="absolute top-10 right-10 w-32 md:w-40 z-10 pointer-events-none"
+                style={{ imageRendering: "pixelated", transform: "scaleX(-1)" }}
+            />
+            <img
+                src="/gifs/rabbit.gif"
+                alt="Pixel Rabbit"
+                className="absolute bottom-10 left-10 w-32 md:w-40 z-10 pointer-events-none"
+                style={{ imageRendering: "pixelated" }}
+            />
 
             <AnimatePresence>
                 {notification && (
@@ -226,16 +253,16 @@ const Register = () => {
             </AnimatePresence>
 
             <div className="w-full max-w-4xl z-10">
-                <div className="mb-8 text-center">
-                    <h1 className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600 mb-2 font-['Orbitron']">
+                <div className="mb-8 text-center relative">
+                    <h1 className="text-3xl md:text-5xl font-bold text-white mb-4 font-['Press_Start_2P'] drop-shadow-[4px_4px_0_#ce4df0] leading-normal py-4">
                         Team Registration
                     </h1>
                     {!isSuccess && (
                         <>
-                            <p className="text-white/60">Step {step} of 3</p>
-                            <div className="w-64 h-2 bg-white/10 rounded-full mx-auto mt-4 overflow-hidden">
+                            <p className="text-[#a9e93f] font-['VT323'] text-2xl tracking-wider">Step {step} of 3</p>
+                            <div className="w-64 h-4 bg-[#0b0b1e] border-2 border-white mx-auto mt-4 relative">
                                 <motion.div
-                                    className="h-full bg-gradient-to-r from-purple-500 to-pink-500"
+                                    className="h-full bg-[#ce4df0]"
                                     initial={{ width: "33%" }}
                                     animate={{ width: `${(step / 3) * 100}%` }}
                                     transition={{ duration: 0.5 }}
@@ -246,7 +273,7 @@ const Register = () => {
                 </div>
 
                 <motion.div
-                    className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden"
+                    className="bg-[#0b0b1e] border-4 border-white p-8 md:p-12 shadow-[8px_8px_0_#5c6eea] relative overflow-hidden"
                     initial={{ y: 50, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ duration: 0.8, type: "spring" }}
@@ -266,8 +293,8 @@ const Register = () => {
                                         exit="exit"
                                         transition={{ x: { type: "spring", stiffness: 300, damping: 30 }, opacity: { duration: 0.2 } }}
                                     >
-                                        <h2 className="text-2xl font-bold text-white mb-6">Team Leader Details</h2>
-                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        <h2 className="text-2xl font-['Press_Start_2P'] text-[#a9e93f] mb-8 leading-relaxed">Team Leader Details</h2>
+                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 font-['VT323'] text-xl">
                                             <InputField label="Team Name" name="teamName" value={formData.teamName} onChange={handleChange} error={errors.teamName} placeholder="Enter your team name" />
                                             <InputField label="Leader Name" name="leaderName" value={formData.leaderName} onChange={handleChange} error={errors.leaderName} placeholder="Enter leader's full name" />
                                             <InputField label="Leader Phone" name="leaderPhone" value={formData.leaderPhone} onChange={handleChange} error={errors.leaderPhone} placeholder="10-digit mobile number" />
@@ -286,11 +313,11 @@ const Register = () => {
                                         exit="exit"
                                         transition={{ x: { type: "spring", stiffness: 300, damping: 30 }, opacity: { duration: 0.2 } }}
                                     >
-                                        <h2 className="text-2xl font-bold text-white mb-6">Team Members Details</h2>
-                                        <div className="space-y-8 h-[60vh] overflow-y-auto pr-2 custom-scrollbar">
+                                        <h2 className="text-2xl font-['Press_Start_2P'] text-[#5c6eea] mb-8 leading-relaxed">Team Members Details</h2>
+                                        <div className="space-y-8 h-[60vh] overflow-y-auto pr-2 custom-scrollbar font-['VT323'] text-xl">
                                             {/* Member 2 */}
-                                            <div className="bg-white/5 p-4 rounded-xl border border-white/10">
-                                                <h3 className="text-lg font-semibold text-purple-300 mb-4">Member 2</h3>
+                                            <div className="bg-[#030402] p-4 border-2 border-[#ce4df0] shadow-[4px_4px_0_#ce4df0]">
+                                                <h3 className="text-lg font-bold text-white mb-4 uppercase tracking-widest">Member 2</h3>
                                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                                                     <InputField label="Name" name="member2Name" value={formData.member2Name} onChange={handleChange} error={errors.member2Name} placeholder="Name" />
                                                     <InputField label="Phone" name="member2Phone" value={formData.member2Phone} onChange={handleChange} error={errors.member2Phone} placeholder="Phone" />
@@ -298,8 +325,8 @@ const Register = () => {
                                                 </div>
                                             </div>
                                             {/* Member 3 */}
-                                            <div className="bg-white/5 p-4 rounded-xl border border-white/10">
-                                                <h3 className="text-lg font-semibold text-purple-300 mb-4">Member 3</h3>
+                                            <div className="bg-[#030402] p-4 border-2 border-[#a9e93f] shadow-[4px_4px_0_#a9e93f]">
+                                                <h3 className="text-lg font-bold text-white mb-4 uppercase tracking-widest">Member 3</h3>
                                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                                                     <InputField label="Name" name="member3Name" value={formData.member3Name} onChange={handleChange} error={errors.member3Name} placeholder="Name" />
                                                     <InputField label="Phone" name="member3Phone" value={formData.member3Phone} onChange={handleChange} error={errors.member3Phone} placeholder="Phone" />
@@ -307,8 +334,8 @@ const Register = () => {
                                                 </div>
                                             </div>
                                             {/* Member 4 */}
-                                            <div className="bg-white/5 p-4 rounded-xl border border-white/10">
-                                                <h3 className="text-lg font-semibold text-purple-300 mb-4">Member 4</h3>
+                                            <div className="bg-[#030402] p-4 border-2 border-[#5c6eea] shadow-[4px_4px_0_#5c6eea]">
+                                                <h3 className="text-lg font-bold text-white mb-4 uppercase tracking-widest">Member 4</h3>
                                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                                                     <InputField label="Name" name="member4Name" value={formData.member4Name} onChange={handleChange} error={errors.member4Name} placeholder="Name" />
                                                     <InputField label="Phone" name="member4Phone" value={formData.member4Phone} onChange={handleChange} error={errors.member4Phone} placeholder="Phone" />
@@ -329,13 +356,13 @@ const Register = () => {
                                         exit="exit"
                                         transition={{ x: { type: "spring", stiffness: 300, damping: 30 }, opacity: { duration: 0.2 } }}
                                     >
-                                        <h2 className="text-2xl font-bold text-white mb-6">Final Confirmation</h2>
-                                        <div className="space-y-6">
+                                        <h2 className="text-2xl font-['Press_Start_2P'] text-[#ce4df0] mb-8 leading-relaxed">Final Confirmation</h2>
+                                        <div className="space-y-6 font-['VT323'] text-xl">
                                             <InputField label="College Name" name="collegeName" value={formData.collegeName} onChange={handleChange} error={errors.collegeName} placeholder="Enter your college name" />
 
-                                            <div className="p-6 bg-white/5 rounded-2xl border border-white/10 flex flex-col items-center justify-center gap-4">
-                                                <label className="text-white text-lg">Human Verification</label>
-                                                <div className="text-3xl font-bold text-purple-400 tracking-widest bg-black/30 px-6 py-2 rounded-lg">
+                                            <div className="p-6 bg-[#030402] border-2 border-white shadow-[4px_4px_0_white] flex flex-col items-center justify-center gap-4">
+                                                <label className="text-white text-xl uppercase">Human Verification</label>
+                                                <div className="text-3xl font-bold text-[#a9e93f] tracking-widest bg-black/50 px-6 py-2 border border-[#a9e93f]">
                                                     {captcha.q} = ?
                                                 </div>
                                                 <input
@@ -343,8 +370,8 @@ const Register = () => {
                                                     name="captchaInput"
                                                     value={formData.captchaInput}
                                                     onChange={handleChange}
-                                                    placeholder="Enter Result"
-                                                    className="w-32 bg-white/10 border border-white/20 rounded-xl px-4 py-2 text-white text-center focus:outline-none focus:border-purple-500"
+                                                    placeholder="Result"
+                                                    className="w-32 bg-[#1a1a1a] border-2 border-[#5c6eea] px-4 py-2 text-white text-center focus:outline-none focus:border-[#ce4df0] shadow-[4px_4px_0_#5c6eea]"
                                                 />
                                                 {errors.captchaInput && <span className="text-red-400 text-sm">{errors.captchaInput}</span>}
                                             </div>
@@ -353,11 +380,11 @@ const Register = () => {
                                 )}
                             </AnimatePresence>
 
-                            <div className="mt-8 flex justify-between">
+                            <div className="mt-8 flex justify-between font-['Press_Start_2P'] text-xs">
                                 {step > 1 && (
                                     <button
                                         onClick={prevStep}
-                                        className="px-6 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-white font-semibold transition-all border border-white/10"
+                                        className="px-6 py-4 bg-[#030402] border-2 border-white text-white hover:bg-white hover:text-black transition-all shadow-[4px_4px_0_white] active:translate-y-1 active:shadow-none"
                                     >
                                         Back
                                     </button>
@@ -365,14 +392,14 @@ const Register = () => {
                                 {step < 3 ? (
                                     <button
                                         onClick={nextStep}
-                                        className="ml-auto px-8 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold shadow-lg shadow-purple-900/30 transition-all transform hover:scale-105"
+                                        className="ml-auto px-8 py-4 bg-[#5c6eea] border-2 border-white text-white hover:bg-[#4a5bc4] shadow-[4px_4px_0_white] transition-all active:translate-y-1 active:shadow-none"
                                     >
                                         Next Step
                                     </button>
                                 ) : (
                                     <button
                                         onClick={handleSubmit}
-                                        className="ml-auto px-8 py-3 rounded-xl bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-bold shadow-lg shadow-green-900/30 transition-all transform hover:scale-105"
+                                        className="ml-auto px-8 py-4 bg-[#a9e93f] border-2 border-white text-black hover:bg-[#98d82e] shadow-[4px_4px_0_white] transition-all active:translate-y-1 active:shadow-none"
                                     >
                                         Submit Registration
                                     </button>

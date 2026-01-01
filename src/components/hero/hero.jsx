@@ -8,7 +8,7 @@ import VanillaTilt from "vanilla-tilt";
 import Agenda from "./agenda";
 import Schedule from "./schedule";
 import Sponsors from "./sponsors";
-import Coordinators from "./coordinators"; // Importing the new component
+// import Coordinators from "./coordinators"; 
 import PixelSnow from "../ui/PixelSnow";
 import { Footer } from "../";
 import { ReactComponent as Calender } from "../../assets/calender.svg";
@@ -16,12 +16,13 @@ import { ReactComponent as Info } from "../../assets/info.svg";
 import { ReactComponent as Location } from "../../assets/location.svg";
 import { ReactComponent as ArrowRightWhite } from "../../assets/arrow-right-white.svg";
 import { ReactComponent as ArrowRightBlack } from "../../assets/arrow-right-black.svg";
+import CountdownTimer from "./CountdownTimer";
 
 const Hero = () => {
   const navigate = useNavigate();
   const { scrollY } = useScroll();
   const y1 = useTransform(scrollY, [0, 500], [0, 200]);
-  const y2 = useTransform(scrollY, [0, 500], [0, -100]);
+  // const y2 = useTransform(scrollY, [0, 500], [0, -100]);
 
   const handleRegisterClick = () => {
     ReactGA.event({
@@ -39,38 +40,6 @@ const Hero = () => {
     });
     window.open(`${card}`, "_self");
   };
-  const [countdown, setCountdown] = useState({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0,
-  });
-  const handleCountdown = () => {
-    const countDate = new Date("februray 28, 2026 10:00:00").getTime();
-    const now = new Date().getTime();
-    const diff = countDate - now;
-
-    if (diff < 0) return;
-
-    const second = 1000;
-    const minute = second * 60;
-    const hour = minute * 60;
-    const day = hour * 24;
-
-    var textDay = Math.floor(diff / day);
-    var textHour = Math.floor((diff % day) / hour);
-    var textMinute = Math.floor((diff % hour) / minute);
-    var textSecond = Math.floor((diff % minute) / second);
-
-    const pad = (num) => num.toString().padStart(2, "0");
-
-    setCountdown({
-      days: pad(textDay),
-      hours: pad(textHour),
-      minutes: pad(textMinute),
-      seconds: pad(textSecond),
-    });
-  };
 
   useEffect(() => {
     const tilt = VanillaTilt.init(
@@ -81,10 +50,6 @@ const Hero = () => {
       },
       []
     );
-    const interval = setInterval(() => handleCountdown(), 1000);
-    return () => {
-      clearInterval(interval);
-    };
   }, []);
 
   const containerVariants = {
@@ -204,29 +169,8 @@ const Hero = () => {
               </div>
             </motion.div>
 
-            <div className="countdown-main">
-              <div className="countdown anim">
-                <div className="day-card anim">
-                  <h3 className="day">{countdown.days}</h3>
-                  <h3>Days</h3>
-                </div>
-                <div className="sep">:</div>
-                <div className="hour-card anim">
-                  <h3 className="hours">{countdown.hours}</h3>
-                  <h3>Hours</h3>
-                </div>
-                <div className="sep">:</div>
-                <div className="min-card anim">
-                  <h3 className="minutes">{countdown.minutes}</h3>
-                  <h3>Minutes</h3>
-                </div>
-                <div className="sep">:</div>
-                <div className="sec-card anim">
-                  <h3 className="seconds">{countdown.seconds}</h3>
-                  <h3>Seconds</h3>
-                </div>
-              </div>
-            </div>
+            {/* Countdown Component */}
+            <CountdownTimer />
           </div>
 
           <motion.div

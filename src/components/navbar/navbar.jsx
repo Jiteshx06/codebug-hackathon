@@ -86,6 +86,8 @@ const Navbar = () => {
                 <SocialIcon
                   onClick={handleInsta}
                   network="instagram"
+                  bgColor="#ce4df0"
+                  fgColor="#ffffff"
                   style={{
                     height: "3vw",
                     width: "3vw",
@@ -98,6 +100,8 @@ const Navbar = () => {
                 <SocialIcon
                   onClick={handleYt}
                   network="youtube"
+                  bgColor="#ce4df0"
+                  fgColor="#ffffff"
                   style={{
                     height: "3vw",
                     width: "3vw",
@@ -131,10 +135,7 @@ const Navbar = () => {
             </h2>
           </div>
         </div>
-        <motion.div
-          className="progress-bar h-[5px] bg-[#6a5acd] origin-[0%]"
-          style={{ scaleX }}
-        />
+
       </div>
       <div className="main-navbar-mobile sticky top-0 z-50">
         <div className="parent-navbar-mobile">
@@ -158,10 +159,7 @@ const Navbar = () => {
               onClick={handleNavMenuClick}
             />
           </div>
-          <motion.div
-            className="progress-bar-mobile h-[3px] bg-[#6a5acd] origin-[0%]"
-            style={{ scaleX }}
-          />
+
           <div className="navbar-open navbar-close-mobile">
             <ul>
               <li>

@@ -31,9 +31,21 @@ const section2 = () => {
     <React.Fragment>
       <div className="section2">
         <div className="agenda" id="agenda">
-          <div className="title2">
+          <div className="title2" style={{ position: 'relative' }}>
             <img src="/images/rrr.webp" alt="arrow-logo" />
             <h1 className="title-name">Agenda</h1>
+            <img
+              src="/gifs/owl.gif"
+              alt="Pixel Owl"
+              style={{
+                position: 'absolute',
+                top: '40px',
+                right: '-5px',
+                width: '150px',
+                imageRendering: 'pixelated',
+                transform: 'scaleX(-1)'
+              }}
+            />
           </div>
           <div className="agenda-text">
             <div className="agenda-lottie-animation">

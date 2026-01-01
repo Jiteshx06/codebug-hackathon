@@ -26,6 +26,17 @@ const Schedule = () => {
           <div className="schedule-title">
             <img src="/images/rrr.webp" alt="arrow-logo" />
             Schedule
+            <img
+              src="/gifs/roadmap_cat.gif"
+              alt="Pixel Cat"
+              style={{
+                position: 'absolute',
+                top: '67vh',
+                left: '20vw',
+                width: '150px',
+                imageRendering: 'pixelated'
+              }}
+            />
           </div>
           <div className="timeline" id="timeline" ref={desktopRef}>
             {/* Static Track Line */}

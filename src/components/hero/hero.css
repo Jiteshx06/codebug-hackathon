@@ -60,13 +60,14 @@
 
 .parent_hero .tag {
   position: relative;
-  font-family: poppins;
+  font-family: "VT323", monospace;
   font-weight: 500;
-  color: black;
-  border: 1px solid grey;
-  font-size: 1.1vw;
+  color: #d9e4f5;
+  border: 2px solid #5c6eea;
+  box-shadow: 0 0 5px #5c6eea;
+  font-size: 1.5vw;
   padding: 0vh 0.4vw;
-  border-radius: 1vw;
+  border-radius: 0;
   margin-bottom: 2vh;
   margin-top: 0;
   font-weight: 600;
@@ -122,11 +123,13 @@
   text-transform: uppercase;
   font-weight: 600;
   line-height: 110%;
-  font-family: liger;
+  font-family: "Press Start 2P", cursive;
   margin-top: 3vh;
+  color: white;
+  text-shadow: 3px 3px 0px #5c6eea;
 
   @media all and (max-width: 768px) and (max-height: 1024px) and (orientation: portrait) {
-    font-size: 9vw;
+    font-size: 6vw;
   }
 }
 
@@ -174,7 +177,7 @@
 
 .parent_hero .title1 .hackathon {
   position: relative;
-  font-family: liger;
+  font-family: "Press Start 2P", cursive;
 }
 
 .parent_hero .title1 .hackathon::after {
@@ -185,7 +188,7 @@
   width: 0;
   left: 0;
   bottom: 1vh;
-  background: rgb(243, 158, 172, 0.7);
+  background: rgba(206, 77, 240, 0.7);
   animation: line 1s ease-in-out forwards;
 }
 
@@ -203,9 +206,9 @@
 
 .parent_hero .title1 .description {
   margin-top: 8vh;
-  font-size: 1.2vw;
+  font-size: 1.5vw;
   font-weight: 500;
-  font-family: "arial";
+  font-family: "VT323", monospace;
   line-height: normal;
   text-transform: none;
   letter-spacing: 0px;
@@ -226,7 +229,9 @@
   position: relative;
   padding: 0.5vh 0.5vw;
   background-color: black;
-  border-radius: 2vw;
+  border-radius: 0;
+  border: 2px solid #5c6eea;
+  box-shadow: 4px 4px 0px #ce4df0;
   cursor: pointer;
   color: white;
   display: flex;
@@ -245,6 +250,9 @@
 
 .register_now:hover {
   width: 21vw;
+  box-shadow: 4px 4px 0px #a9e93f;
+  /* Green on hover */
+  border-color: #a9e93f;
 
   @media all and (max-width: 768px) and (max-height: 1024px) and (orientation: portrait) {
     width: 62vw;
@@ -254,9 +262,9 @@
 .register_now a {
   text-decoration: none;
   font-size: 1.4vw;
-  letter-spacing: -6px;
+  letter-spacing: -1px;
   color: white;
-  font-family: mars;
+  font-family: "VT323", monospace;
   font-weight: bold;
 
   @media all and (max-width: 768px) and (max-height: 1024px) and (orientation: portrait) {
@@ -274,10 +282,10 @@
 
 .countdown-text {
   font-size: 3vw;
-  font-family: "Franklin Gothic Medium";
+  font-family: "VT323", monospace;
   font-weight: 600;
-  background-color: #6b0f1a;
-  background-image: linear-gradient(315deg, #6b0f1a 0%, #b91372 74%);
+  background-color: #5c6eea;
+  background-image: linear-gradient(315deg, #5c6eea 0%, #ce4df0 74%);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -293,12 +301,14 @@
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
-  border-radius: 1vw;
+  border-radius: 0;
+  border: 2px solid #5c6eea;
+  box-shadow: 0 0 10px #5c6eea;
   padding: 2vh 1vw;
   isolation: isolate;
 
   @media all and (max-width: 768px) and (max-height: 1024px) and (orientation: portrait) {
-    border-radius: 3vw;
+    border-radius: 0;
     overflow: hidden;
     padding: 1vh 1vw;
   }
@@ -335,16 +345,24 @@
   }
 }
 
-.countdown .day-card::after,
-.hour-card::after,
-.min-card::after,
+.countdown .day-card::after {
+  background: rgba(92, 110, 234, 0.2);
+  /* Blue */
+}
+
+.hour-card::after {
+  background: rgba(206, 77, 240, 0.2);
+  /* Purple */
+}
+
+.min-card::after {
+  background: rgba(169, 233, 63, 0.2);
+  /* Green */
+}
+
 .sec-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  opacity: 1;
-  background: rgb(255, 255, 255, 0.1);
+  background: rgba(255, 235, 59, 0.2);
+  /* Yellow */
 }
 
 .sep {
@@ -362,13 +380,13 @@
 .hours,
 .minutes,
 .seconds {
-  letter-spacing: 15px;
+  letter-spacing: 5px;
   color: white;
-  font-family: technology;
+  font-family: "VT323", monospace;
   font-weight: 900;
   padding: 0vh 0vw;
   font-size: 4vw;
-  border-radius: 1vw;
+  border-radius: 0;
 
   @media all and (max-width: 768px) and (max-height: 1024px) and (orientation: portrait) {
     font-size: 10vw;
@@ -439,9 +457,12 @@
   height: fit-content;
   background-repeat: no-repeat;
   background-size: cover;
-  border-radius: 1vw;
-  background-color: #4d4855;
-  background-image: linear-gradient(147deg, #4d4855 0%, #000000 74%);
+  border-radius: 0;
+  border: 1px solid #5c6eea;
+  box-shadow: 4px 4px 0 #5c6eea;
+  /* Blue */
+  background-color: #0b0b1e;
+  background-image: linear-gradient(147deg, #0b0b1e 0%, #000000 74%);
   background-image: url("/images/planet2.webp");
   isolation: isolate;
   transition: all 0.1s linear;
@@ -502,10 +523,10 @@
 }
 
 .right_side .col1 .text {
-  color: #d9e4f5;
-  background-image: linear-gradient(315deg, #d9e4f5 0%, #f5e3e6 74%);
+  color: #5c6eea;
+  background-image: linear-gradient(315deg, #5c6eea 0%, #ce4df0 74%);
   background-clip: text;
-  font-family: poppins;
+  font-family: "VT323", monospace;
   font-weight: 900;
   font-size: 1.5vw;
   -webkit-background-clip: text;
@@ -580,9 +601,12 @@
   padding: 1vw;
   background-repeat: no-repeat;
   background-size: cover;
-  border-radius: 1vw;
-  background-color: #4d4855;
-  background-image: linear-gradient(147deg, #4d4855 0%, #000000 74%);
+  border-radius: 0;
+  border: 1px solid #a9e93f;
+  /* Green */
+  box-shadow: 4px 4px 0 #a9e93f;
+  background-color: #0b0b1e;
+  background-image: linear-gradient(147deg, #0b0b1e 0%, #000000 74%);
   background-image: url("/images/light.webp");
   isolation: isolate;
   overflow: hidden;
@@ -615,10 +639,10 @@
 }
 
 .right_side .col2 .text4 {
-  color: #d9e4f5;
-  background-image: linear-gradient(315deg, #d9e4f5 0%, #f5e3e6 74%);
+  color: #a9e93f;
+  background-image: linear-gradient(315deg, #a9e93f 0%, #8bc34a 74%);
   background-clip: text;
-  font-family: poppins;
+  font-family: "VT323", monospace;
   font-weight: 900;
   font-size: 1.3vw;
   -webkit-background-clip: text;
@@ -669,12 +693,14 @@
   height: fit-content;
   padding: 1vw;
   background-repeat: no-repeat;
-  border-radius: 1vw;
-  background-color: #4d4855;
+  border-radius: 0;
+  background-color: #0b0b1e;
   background-image: url("/images/motherboard.webp");
   isolation: isolate;
   overflow: hidden;
-  border: 0.2vw solid black;
+  border: 1px solid #ffeb3b;
+  /* Yellow */
+  box-shadow: 4px 4px 0 #ffeb3b;
   transition: all 0.1s linear;
 
   @media all and (max-width: 768px) and (max-height: 1024px) and (orientation: portrait) {
@@ -690,30 +716,14 @@
   inset: 0;
   z-index: -1;
   backdrop-filter: blur(3px);
-  background-color: rgb(213, 254, 253);
-  background-image: linear-gradient(315deg, #d5fefd 0%, #fffcff 74%);
-  opacity: 0.4;
-  animation: dissolve 7s infinite alternate;
-}
-
-@keyframes dissolve {
-  0% {
-    opacity: 0.5;
-  }
-
-  50% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 0.5;
-  }
+  background-color: rgba(255, 235, 59, 0.1);
+  background-image: linear-gradient(315deg, rgba(255, 235, 59, 0.1) 0%, rgba(255, 193, 7, 0.1) 74%);
 }
 
 .right_side .col3 .text7 {
-  color: purple;
+  color: #ffff00;
   text-transform: uppercase;
-  font-family: exo;
+  font-family: "VT323", monospace;
   font-weight: 900;
   text-align: center;
   font-size: 1.3vw;
@@ -726,8 +736,8 @@
 
 .right_side .col3 .text8 {
   margin-top: 5vh;
-  border-bottom: 3px dotted black;
-  color: black;
+  border-bottom: 3px dotted #ffeb3b;
+  color: white;
   font-size: 1.2vw;
   font-weight: 700;
   cursor: pointer;
@@ -744,8 +754,8 @@
   cursor: pointer;
   margin-top: 3vh;
   padding-bottom: 1vh;
-  color: black;
-  border-bottom: 3px dotted black;
+  color: white;
+  border-bottom: 3px dotted #ffeb3b;
   font-size: 1.2vw;
   font-weight: 700;
   display: flex;

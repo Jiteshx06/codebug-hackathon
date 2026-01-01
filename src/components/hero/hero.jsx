@@ -9,6 +9,7 @@ import Agenda from "./agenda";
 import Schedule from "./schedule";
 import Sponsors from "./sponsors";
 import Coordinators from "./coordinators"; // Importing the new component
+import PixelSnow from "../ui/PixelSnow";
 import { Footer } from "../";
 import { ReactComponent as Calender } from "../../assets/calender.svg";
 import { ReactComponent as Info } from "../../assets/info.svg";
@@ -111,13 +112,38 @@ const Hero = () => {
 
   return (
     <React.Fragment>
-      <div className="parent_hero overflow-hidden">
-        <motion.div
-          initial={{ opacity: 0, y: -50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="tag-hero-mobile"
+      <div className="parent_hero overflow-hidden relative">
+        <div
+          style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            width: "100%",
+            height: "100%",
+            zIndex: -1,
+          }}
         >
+          <PixelSnow color="#5c6eea" />
+        </div>
+
+        {/* Decorative GIFs */}
+        <img
+          src="/gifs/rabbit.gif"
+          alt="Pixel Rabbit"
+          style={{
+            position: 'absolute',
+            top: '8%',
+            left: '25%',
+            width: '150px',
+            zIndex: 10,
+            imageRendering: 'pixelated',
+            transform: 'scaleX(-1)'
+          }}
+        />
+
+
+
+        <div className="tag-hero-mobile" style={{ opacity: 0, pointerEvents: 'none' }}>
           <img
             src="/images/codebug.jpg"
             alt="codebug logo"
@@ -134,7 +160,7 @@ const Hero = () => {
             width="60vw"
             className="hero-srmvec-logo"
           />
-        </motion.div>
+        </div>
 
         {/* ----------------------- Page 1 ------------------------- */}
         <section className="column relative z-10">

@@ -29,7 +29,7 @@
 .schedule-title {
   font-size: 45px;
   margin-left: 6vw;
-  font-family: "russo one";
+  font-family: "Press Start 2P", cursive;
   letter-spacing: 2px;
   font-weight: 900;
   padding-bottom: 5vh;
@@ -41,20 +41,10 @@
 .schedule-title::after {
   content: "";
   z-index: -1;
-  border-bottom: 4px solid #d500ed;
+  border-bottom: 4px solid #ce4df0;
   border-image: linear-gradient(to right top,
-      #ffda00,
-      #ffaa17,
-      #ff7545,
-      #ff3c6f,
-      #ff0099,
-      #ed00ae,
-      #d100c4,
-      #aa0ada,
-      #9700e1,
-      #7f00e7,
-      #5e00ef,
-      #1b0cf6);
+      #5c6eea,
+      #ce4df0);
   border-image-slice: 1;
   width: 35vw;
 }
@@ -89,7 +79,7 @@
   z-index: 1;
   top: 1vh;
   left: calc(50% - 2px);
-  background-color: #d500ed;
+  background-color: #ce4df0;
   width: 4px;
   height: 100%;
   transform-origin: top;
@@ -98,7 +88,7 @@
 }
 
 .container {
-  background-color: white;
+  background-color: #0b0b1e;
   position: relative;
   z-index: 20;
   display: flex;
@@ -110,9 +100,9 @@
   clear: both;
   box-sizing: border-box;
   padding: 3vh 1.5vw;
-  border: 1px solid slateblue;
-  border-radius: 1vw;
-  box-shadow: 1vw 1vw 1vw 0vw black;
+  border: 1px solid #5c6eea;
+  border-radius: 0;
+  box-shadow: 4px 4px 0 #ce4df0;
   margin-bottom: 3vh;
 }
 
@@ -121,7 +111,7 @@
 }
 
 .container .date {
-  font-family: Audiowide;
+  font-family: "Press Start 2P", cursive;
   letter-spacing: 3px;
   text-transform: uppercase;
   font-size: 1.3vw;
@@ -131,8 +121,8 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-image: linear-gradient(to right,
-      rgba(91, 14, 216, 0.767),
-      rgba(238, 12, 200, 0.747));
+      #5c6eea,
+      #ce4df0);
 }
 
 .container .date>div {
@@ -158,13 +148,13 @@
   text-align: center;
   position: relative;
   padding: 0.5vh 1vw;
-  border: 1px solid slateblue;
+  border: 2px solid #5c6eea;
   width: fit-content;
-  border-radius: 1vw;
-  color: rgb(200, 255, 242);
+  border-radius: 0;
+  color: #fff;
   font-weight: 700;
   text-transform: uppercase;
-  font-family: Audiowide;
+  font-family: "VT323", monospace;
   letter-spacing: 2px;
   font-size: 1.2vw;
   overflow: hidden;
@@ -177,8 +167,9 @@
   z-index: -1;
   inset: 0;
   background-image: linear-gradient(to right,
-      rgba(91, 14, 216, 0.767),
-      rgba(238, 12, 200, 0.747));
+      #5c6eea,
+      #ce4df0);
+  opacity: 0.2;
 }
 
 .container-description {
@@ -198,7 +189,7 @@
 .circle::after {
   content: " ";
   padding: 0.5vw;
-  background-color: rgb(106, 6, 236);
+  background-color: #ce4df0;
   border-radius: 50%;
   position: absolute;
   top: 50%;
@@ -240,7 +231,7 @@
   display: flex;
   align-items: center;
   font-size: 40px;
-  font-family: "russo one";
+  font-family: "Press Start 2P", cursive;
   font-weight: 800;
   margin-left: 15vw;
 }
@@ -248,20 +239,10 @@
 .schedule-title-mobile::after {
   content: "";
   z-index: -1;
-  border-bottom: 4px solid #d500ed;
+  border-bottom: 4px solid #ce4df0;
   border-image: linear-gradient(to right top,
-      #ffda00,
-      #ffaa17,
-      #ff7545,
-      #ff3c6f,
-      #ff0099,
-      #ed00ae,
-      #d100c4,
-      #aa0ada,
-      #9700e1,
-      #7f00e7,
-      #5e00ef,
-      #1b0cf6);
+      #5c6eea,
+      #ce4df0);
   border-image-slice: 1;
   width: 30vw;
   margin-left: 2vw;
@@ -299,7 +280,7 @@
   z-index: 1;
   top: 0;
   left: 5vw;
-  background-color: #d500ed;
+  background-color: #ce4df0;
   width: 4px;
   height: 100%;
   transform-origin: top;
@@ -312,12 +293,13 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
+  background-color: #0b0b1e;
   gap: 1vh;
   max-width: 80%;
   padding: 2vh 2vw;
-  border: 1px solid slateblue;
-  border-radius: 1vw;
-  box-shadow: 1vw 1vw 3vw 0vw black;
+  border: 1px solid #5c6eea;
+  border-radius: 0;
+  box-shadow: 4px 4px 0 #ce4df0;
   position: relative;
   z-index: 20;
 }
@@ -331,7 +313,7 @@
 
 .date-mobile {
   font-size: 5vw;
-  font-family: Audiowide;
+  font-family: "Press Start 2P", cursive;
   letter-spacing: 3px;
   text-transform: uppercase;
   font-weight: bolder;
@@ -340,8 +322,8 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-image: linear-gradient(to right,
-      rgba(91, 14, 216, 0.767),
-      rgba(238, 12, 200, 0.747));
+      #5c6eea,
+      #ce4df0);
 }
 
 .container-mobile .date-mobile>div {
@@ -367,7 +349,7 @@
   font-size: 3.5vw;
   position: relative;
   padding: 0.5vh 2vw;
-  font-family: Audiowide;
+  font-family: "VT323", monospace;
   letter-spacing: 2px;
   text-transform: uppercase;
 }
@@ -377,10 +359,10 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  border-radius: 2vw;
+  border-radius: 0;
   background-image: linear-gradient(to right,
-      rgba(91, 14, 216, 0.767),
-      rgba(238, 12, 200, 0.747));
+      #5c6eea,
+      #ce4df0);
 }
 
 .circle-mobile {

@@ -9,9 +9,20 @@ const sponsors = () => {
   return (
     <React.Fragment>
       <div className="parent-sponsors">
-        <h1 className="sponsors-title">
+        <h1 className="sponsors-title" style={{ position: 'relative' }}>
           Sponsor
           <img src="/images/rrr.webp" alt="arrow-logo" />
+          <img
+            src="/gifs/dog.gif"
+            alt="Pixel Dog"
+            style={{
+              position: 'absolute',
+              top: '-100px',
+              left: '180px',
+              width: '150px',
+              imageRendering: 'pixelated'
+            }}
+          />
         </h1>
         <div className="sponsors-container">
           <div className="sponsors-border">

@@ -1,9 +1,11 @@
 const express = require('express');
 const router = express.Router();
 const websiteDataRoutes = require('./websiteData.routes');
+const teamRoutes = require('./team.routes');
 
 // Mount routes
 router.use('/website-data', websiteDataRoutes);
+router.use('/team', teamRoutes);
 
 // Health check
 router.get('/health', (req, res) => {

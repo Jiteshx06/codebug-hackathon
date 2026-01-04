@@ -131,7 +131,10 @@ const Navbar = () => {
           </ul>
           <div className="last">
             <h2 className="register">
-              <p onClick={handleRegisterClick}> Register</p>
+              <p onClick={handleRegisterClick}>Register</p>
+            </h2>
+            <h2 className="register">
+              <p onClick={() => navigate("/admin")}>Admin</p>
             </h2>
           </div>
         </div>
@@ -147,10 +150,15 @@ const Navbar = () => {
               <img src="/images/codebug.jpg" width="30vw" alt="logo" />
               CODEBUG
             </div>
-            <div className="last-mobile">
+            <div className="last-mobile" style={{ display: 'flex', gap: '0.5rem' }}>
               <h2 className="register-mobile">
                 <a onClick={() => navigate("/register")} className="cursor-pointer">
                   Register
+                </a>
+              </h2>
+              <h2 className="register-mobile">
+                <a onClick={() => navigate("/admin")} className="cursor-pointer">
+                  Admin
                 </a>
               </h2>
             </div>

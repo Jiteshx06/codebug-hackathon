@@ -1,6 +1,22 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import "./convener.css";
-const coordinators = () => {
+
+const Coordinators = () => {
+  const [items, setItems] = useState([]);
+
+  useEffect(() => {
+    fetch('https://codebug-backend.vercel.app/api/website-data/section/get-all', {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ section: "developers" })
+    })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) setItems(data.data);
+      })
+      .catch(err => console.error(err));
+  }, []);
+
   return (
     <React.Fragment>
       <div className="parent-convener">
@@ -10,32 +26,23 @@ const coordinators = () => {
         </div>
 
         <div className="convener-container">
-          <div className="convener-card">
-            <img
-              className="convener-card-image"
-              src="/images/"
-              alt="Jitesh Patil"
-            />
-            <h1 className="convener-name">Jitesh Patil</h1>
-            <h1 className="convener-position">
-              Developer
-            </h1>
-          </div>
-          <div className="convener-card">
-            <img
-              className="convener-card-image"
-              src="/images/"
-              alt="Developer Name"
-            />
-            <h1 className="convener-name">Saniya Khan</h1>
-            <h1 className="convener-position">
-              Designer
-            </h1>
-          </div>
+          {items.map((dev) => (
+            <div className="convener-card" key={dev._id}>
+              <img
+                className="convener-card-image"
+                src={dev.photo_url || "/images/default_user.png"}
+                alt={dev.name}
+              />
+              <h1 className="convener-name">{dev.name}</h1>
+              <h1 className="convener-position">
+                {dev.role}
+              </h1>
+            </div>
+          ))}
         </div>
       </div>
     </React.Fragment>
   );
 };
 
-export default coordinators;
+export default Coordinators;

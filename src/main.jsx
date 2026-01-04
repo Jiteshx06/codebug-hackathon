@@ -14,8 +14,7 @@ import {
 
   About,
   Register,
-
-
+  Admin,
 } from "./components";
 
 import ReactGA from "react-ga";
@@ -103,6 +102,15 @@ ReactDOM.createRoot(document.getElementById("root")).render(
             <div>
               <Navbar />
               <Register />
+            </div>
+          }
+        />
+        <Route
+          path="/admin"
+          element={
+            <div>
+              <Navbar />
+              <Admin />
             </div>
           }
         />

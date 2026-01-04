@@ -1,8 +1,23 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import "./agenda.css";
 
 const Agenda = () => {
+  const [items, setItems] = useState([]);
+
+  useEffect(() => {
+    fetch('https://codebug-backend.vercel.app/api/website-data/section/get-all', {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ section: "agenda" })
+    })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) setItems(data.data);
+      })
+      .catch(err => console.error(err));
+  }, []);
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -54,52 +69,17 @@ const Agenda = () => {
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
           >
-            <motion.div
-              className="agenda-card"
-              variants={cardVariants}
-              whileHover={{ scale: 1.05, transition: { duration: 0.2 } }}
-            >
-              <div className="agenda-card-title">What is CodeBug?</div>
-              <div className="agenda-card-text">
-                A hackathon is an event where individuals or teams come together
-                to collaboratively work on solving specific problems or challenges
-                within a limited timeframe, usually ranging from a few hours to a
-                couple of days. It is a great platform for programmers, designers,
-                entrepreneurs, and other creative minds to showcase their skills,
-                creativity, and problem-solving abilities.
-              </div>
-            </motion.div>
-
-            <motion.div
-              className="agenda-card"
-              variants={cardVariants}
-              whileHover={{ scale: 1.05, transition: { duration: 0.2 } }}
-            >
-              <div className="agenda-card-title">Vision</div>
-              <div className="agenda-card-text">
-                Empowering Innovators to Transform Tomorrow. Our hackathon envisions
-                a world where creative minds converge to tackle pressing challenges,
-                forging solutions that redefine possibilities. Through dynamic
-                collaboration, cutting-edge technology, and unwavering determination,
-                we ignite a spark that sparks real change. Join us to hack a brighter
-                future.
-              </div>
-            </motion.div>
-
-            <motion.div
-              className="agenda-card"
-              variants={cardVariants}
-              whileHover={{ scale: 1.05, transition: { duration: 0.2 } }}
-            >
-              <div className="agenda-card-title">Mission</div>
-              <div className="agenda-card-text">
-                Fueling innovation, our hackathon is a nexus of minds reimagining
-                solutions for a dynamic world. Through tech-driven teamwork, we
-                catalyze change, pushing boundaries and shaping the future. Join
-                us to ideate, collaborate, and leave an indelible mark on the
-                tapestry of progress.
-              </div>
-            </motion.div>
+            {items.map((item) => (
+              <motion.div
+                key={item._id}
+                className="agenda-card"
+                variants={cardVariants}
+                whileHover={{ scale: 1.05, transition: { duration: 0.2 } }}
+              >
+                <div className="agenda-card-title">{item.title}</div>
+                <div className="agenda-card-text">{item.details}</div>
+              </motion.div>
+            ))}
           </motion.div>
         </div>
       </div>

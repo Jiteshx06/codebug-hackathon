@@ -1,9 +1,24 @@
-import React, { useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import "./faqs.css";
 import ReactGA from "react-ga";
 
 const faqs = () => {
+  const [items, setItems] = useState([]);
+
+  useEffect(() => {
+    fetch('https://codebug-backend.vercel.app/api/website-data/section/get-all', {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ section: "faqs" })
+    })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) setItems(data.data);
+      })
+      .catch(err => console.error(err));
+  }, []);
+
   const handleArrow = (element) => {
     ReactGA.event({
       category: "Button",
@@ -45,140 +60,20 @@ const faqs = () => {
         </h1>
 
         <div className="faqs-section">
-          <div className="faqs-content" onClick={handleArrow}>
-            <h1 className="faqs-content-title">
-              What is a hackathon?
-              <ChevronRightIcon
-                style={styles.container}
-                className="faqs-arrow"
-              />
-            </h1>
-            <p className="faqs-content-description">
-              A hackathon is a social coding event that brings computer
-              programmers and other interested people together to improve upon
-              or build a new software program or a hardware solution for the
-              provided problem statements.
-            </p>
-          </div>
-
-          <div className="faqs-content" onClick={handleArrow}>
-            <h1 className="faqs-content-title">
-              What is CodeBug?
-              <ChevronRightIcon
-                style={styles.container}
-                className="faqs-arrow"
-              />
-            </h1>
-            <p className="faqs-content-description">
-              CodeBug is the 16-hour inter-college hackathon organized by the
-              Sahyog College.
-            </p>
-          </div>
-
-          <div className="faqs-content" onClick={handleArrow}>
-            <h1 className="faqs-content-title">
-              Who can participate?
-              <ChevronRightIcon
-                style={styles.container}
-                className="faqs-arrow"
-              />
-            </h1>
-            <p className="faqs-content-description">
-              CodeBug is open to all undergraduate students from all colleges
-              across India.
-            </p>
-          </div>
-
-          <div className="faqs-content" onClick={handleArrow}>
-            <h1 className="faqs-content-title">
-              How much is the registration fee?
-              <ChevronRightIcon
-                style={styles.container}
-                className="faqs-arrow"
-              />
-            </h1>
-            <p className="faqs-content-description">
-              After the scrutiny process, the organizing committee will release
-              the shortlisted teams for the finale. The selected team must pay a
-              registration fee of Rs. 500/- per team, which includes GST. It
-              contributes to food and refreshments served during the event. The
-              registration fee is non-refundable and non-transferable. Teams are
-              advised to complete the registration process as soon as possible
-              to secure their participation in the event. Upon successful
-              completion of the registration, teams will receive further
-              instructions from the organizing committee.
-            </p>
-          </div>
-
-          <div className="faqs-content" onClick={handleArrow}>
-            <h1 className="faqs-content-title">
-              Is the hackathon online or offline?
-              <ChevronRightIcon
-                style={styles.container}
-                className="faqs-arrow"
-              />
-            </h1>
-            <p className="faqs-content-description">Offline 18 Hrs Hackathon.</p>
-          </div>
-
-          <div className="faqs-content" onClick={handleArrow}>
-            <h1 className="faqs-content-title">
-              How to register for the hackathon?
-              <ChevronRightIcon
-                style={styles.container}
-                className="faqs-arrow"
-              />
-            </h1>
-            <p className="faqs-content-description">
-              Click the register button on the home page and you will be
-              directed to the respective registration form. Kindly submit the
-              required details and our organizing team will contact you as soon
-              as possible.
-            </p>
-          </div>
-
-          <div className="faqs-content" onClick={handleArrow}>
-            <h1 className="faqs-content-title">
-              What is the prize money of the winning team?
-              <ChevronRightIcon
-                style={styles.container}
-                className="faqs-arrow"
-              />
-            </h1>
-            <p className="faqs-content-description">
-              The event has a prize pool of Rs 10,000 for the winners.
-            </p>
-          </div>
-
-          <div className="faqs-content" onClick={handleArrow}>
-            <h1 className="faqs-content-title">
-              What is the team size to participate in the CodeBug?
-              <ChevronRightIcon
-                style={styles.container}
-                className="faqs-arrow"
-              />
-            </h1>
-            <p className="faqs-content-description">
-              The teams must have 4 members.
-            </p>
-          </div>
-
-          <div className="faqs-content" onClick={handleArrow}>
-            <h1 className="faqs-content-title">
-              What are the prerequisites considered for registering?
-              <ChevronRightIcon
-                style={styles.container}
-                className="faqs-arrow"
-              />
-            </h1>
-            <p className="faqs-content-description">
-              Participants may need to have knowledge and skills in areas such
-              as electronics, programming, data analytics, and IoT technologies,
-              depending on the theme of the hackathon. Participants must need to
-              bring their own laptops, sensors, microcontrollers, and other
-              necessary tools and equipment.
-            </p>
-          </div>
+          {items.map((item) => (
+            <div className="faqs-content" onClick={handleArrow} key={item._id}>
+              <h1 className="faqs-content-title">
+                {item.question}
+                <ChevronRightIcon
+                  style={styles.container}
+                  className="faqs-arrow"
+                />
+              </h1>
+              <p className="faqs-content-description">
+                {item.answer}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </React.Fragment>

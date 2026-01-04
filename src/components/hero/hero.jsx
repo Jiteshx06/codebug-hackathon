@@ -19,6 +19,28 @@ import { ReactComponent as ArrowRightBlack } from "../../assets/arrow-right-blac
 import CountdownTimer from "./CountdownTimer";
 
 const Hero = () => {
+  const [websiteInfo, setWebsiteInfo] = useState({
+    title: "CODEBUG Hackathon",
+    short_details: "Inter-College 16 hour Hackathon showcasing innovative solutions and tech talents from across the country"
+  });
+
+  useEffect(() => {
+    fetch('https://codebug-backend.vercel.app/api/website-data/get', {
+      method: "POST",
+      headers: { "Content-Type": "application/json" }
+    })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success && data.data) {
+          setWebsiteInfo({
+            title: data.data.title || "CODEBUG Hackathon",
+            short_details: data.data.short_details || "Inter-College 16 hour Hackathon showcasing innovative solutions and tech talents from across the country"
+          });
+        }
+      })
+      .catch(err => console.error(err));
+  }, []);
+
   const navigate = useNavigate();
   const { scrollY } = useScroll();
   const y1 = useTransform(scrollY, [0, 500], [0, 200]);
@@ -142,13 +164,11 @@ const Hero = () => {
               className="title1"
             >
               <motion.span variants={itemVariants} className="hackathon">
-                {"CODEBUG Hackathon"}
+                {websiteInfo.title}
               </motion.span>
               <br />
               <motion.p variants={itemVariants} className="description">
-                Inter-College <span> 16 hour Hackathon </span>
-                showcasing innovative solutions
-                <br /> and tech talents from across the country
+                {websiteInfo.short_details}
               </motion.p>
             </motion.div>
 

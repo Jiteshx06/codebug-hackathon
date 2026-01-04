@@ -14,7 +14,7 @@ const footer = () => {
           2025-2026 - {"All Rights Reserved."}
         </p>
         <p className="copyright">
-          Developed & Maintained by <p onClick={developedBy}>Jitesh Patil</p>
+          Developed & Maintained by <span onClick={developedBy} style={{ cursor: 'pointer' }}>Jitesh Patil</span>
         </p>
       </div>
     </React.Fragment>

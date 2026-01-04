@@ -185,10 +185,54 @@ const Register = () => {
         setStep((prev) => prev - 1);
     };
 
-    const handleSubmit = () => {
+    const handleSubmit = async () => {
         if (validateStep(3)) {
-            setIsSuccess(true);
-            setNotification({ message: "Registration Successful!", type: "success" });
+            try {
+                const payload = {
+                    team_name: formData.teamName,
+                    leader: {
+                        name: formData.leaderName,
+                        phone: formData.leaderPhone,
+                        email: formData.leaderEmail
+                    },
+                    member2: {
+                        name: formData.member2Name,
+                        phone: formData.member2Phone,
+                        email: formData.member2Email
+                    },
+                    member3: {
+                        name: formData.member3Name,
+                        phone: formData.member3Phone,
+                        email: formData.member3Email
+                    },
+                    member4: {
+                        name: formData.member4Name,
+                        phone: formData.member4Phone,
+                        email: formData.member4Email
+                    },
+                    college_name: formData.collegeName
+                };
+
+                const response = await fetch('https://codebug-backend.vercel.app/api/team/create', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(payload),
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    setIsSuccess(true);
+                    setNotification({ message: "Registration Successful!", type: "success" });
+                } else {
+                    setNotification({ message: data.message || "Registration Failed", type: "error" });
+                }
+            } catch (error) {
+                console.error("Registration error:", error);
+                setNotification({ message: "Network Error. Please try again.", type: "error" });
+            }
         } else {
             console.log("Validation failed");
         }

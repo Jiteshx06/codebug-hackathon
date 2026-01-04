@@ -191,15 +191,11 @@ const SectionEditor = ({ sectionName, items, onRefresh }) => {
 };
 
 const Admin = () => {
-    const [token, setToken] = useState(localStorage.getItem("adminToken"));
     const [activeTab, setActiveTab] = useState("teams");
     const [teams, setTeams] = useState([]);
     const [websiteData, setWebsiteData] = useState({});
     const [loading, setLoading] = useState(false);
 
-    // Auth State
-    const [username, setUsername] = useState("");
-    const [password, setPassword] = useState("");
     // Website Details State
     const [detailsForm, setDetailsForm] = useState({
         title: "",
@@ -208,36 +204,9 @@ const Admin = () => {
     });
 
     useEffect(() => {
-        if (token) {
-            if (activeTab === "teams") fetchTeams();
-            else fetchWebsiteData();
-        }
-    }, [activeTab, token]);
-
-    const handleLogin = async (e) => {
-        e.preventDefault();
-        try {
-            const res = await fetch("https://codebug-backend.vercel.app/api/admin/login", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ username, password })
-            });
-            const data = await res.json();
-            if (data.success) {
-                localStorage.setItem("adminToken", data.token);
-                setToken(data.token);
-            } else {
-                alert(data.message);
-            }
-        } catch (err) {
-            alert("Login failed");
-        }
-    };
-
-    const handleLogout = () => {
-        localStorage.removeItem("adminToken");
-        setToken(null);
-    };
+        if (activeTab === "teams") fetchTeams();
+        else fetchWebsiteData();
+    }, [activeTab]);
 
     const fetchTeams = async () => {
         setLoading(true);
@@ -278,51 +247,11 @@ const Admin = () => {
         } catch (err) { alert("Error updating details"); }
     };
 
-    if (!token) {
-        return (
-            <div className="min-h-screen bg-[#030402] flex items-center justify-center font-['VT323']">
-                <div className="bg-[#0b0b1e] p-8 border-2 border-[#5c6eea] shadow-[8px_8px_0_#5c6eea] max-w-md w-full">
-                    <h1 className="text-3xl text-white mb-6 font-['Press_Start_2P'] text-center text-[#ce4df0]">
-                        Admin Login
-                    </h1>
-                    <form onSubmit={handleLogin} className="flex flex-col gap-4">
-                        <div>
-                            <label className="text-[#a9e93f] block mb-2">Username</label>
-                            <input
-                                type="text"
-                                value={username}
-                                onChange={(e) => setUsername(e.target.value)}
-                                className="w-full bg-[#1a1a1a] text-white p-3 border border-white outline-none focus:border-[#ce4df0]"
-                            />
-                        </div>
-                        <div>
-                            <label className="text-[#a9e93f] block mb-2">Password</label>
-                            <input
-                                type="password"
-                                value={password}
-                                onChange={(e) => setPassword(e.target.value)}
-                                className="w-full bg-[#1a1a1a] text-white p-3 border border-white outline-none focus:border-[#ce4df0]"
-                            />
-                        </div>
-                        <button type="submit" className="mt-4 bg-[#ce4df0] text-white py-3 font-['Press_Start_2P'] text-sm hover:bg-[#b035d0] border-2 border-white shadow-[4px_4px_0_white] active:translate-y-1 active:shadow-none transition-all">
-                            LOGIN
-                        </button>
-                    </form>
-                </div>
-            </div>
-        );
-    }
-
     return (
         <div className="min-h-screen bg-[#030402] p-4 md:p-8 mt-20 font-['VT323']">
-            <div className="flex justify-between items-center mb-8">
-                <h1 className="text-3xl md:text-4xl font-bold text-white font-['Press_Start_2P'] text-[#ce4df0]">
-                    Admin Dashboard
-                </h1>
-                <button onClick={handleLogout} className="bg-red-600 text-white px-4 py-2 font-bold font-['Press_Start_2P'] text-xs border-2 border-white shadow-[4px_4px_0_white] hover:bg-red-700">
-                    LOGOUT
-                </button>
-            </div>
+            <h1 className="text-3xl md:text-4xl font-bold text-white mb-8 font-['Press_Start_2P'] text-center text-[#ce4df0]">
+                Admin Dashboard
+            </h1>
 
             <div className="flex justify-center flex-wrap gap-4 mb-8">
                 <button

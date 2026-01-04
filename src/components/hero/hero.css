@@ -484,7 +484,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  backdrop-filter: blur(1.5px);
+  /* backdrop-filter: blur(1.5px); */
   border-radius: 1vw;
   box-shadow: 0vw 15vh 1vw 1vw black;
 }
@@ -495,7 +495,7 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    backdrop-filter: blur(1.5px);
+    /* backdrop-filter: blur(1.5px); */
     border-radius: 5vw;
     box-shadow: 0vw 0vh 0vw 0vw black;
   }
@@ -603,7 +603,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  backdrop-filter: blur(1.5px);
+  /* backdrop-filter: blur(1.5px); */
   background: black;
   opacity: 0.6;
 }
@@ -694,7 +694,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  backdrop-filter: blur(3px);
+  /* backdrop-filter: blur(3px); */
   background-color: rgba(0, 0, 0, 0.4);
   /* background-image: linear-gradient(315deg, rgba(255, 235, 59, 0.1) 0%, rgba(255, 193, 7, 0.1) 74%); */
 }

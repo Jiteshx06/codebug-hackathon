@@ -41,7 +41,7 @@ const SECTION_SCHEMAS = {
     ]
 };
 
-const SectionEditor = ({ sectionName, items, onRefresh }) => {
+const SectionEditor = ({ sectionName, items, onRefresh, token }) => {
     const schema = SECTION_SCHEMAS[sectionName];
     const [editingId, setEditingId] = useState(null);
     const [formData, setFormData] = useState({});
@@ -85,7 +85,10 @@ const SectionEditor = ({ sectionName, items, onRefresh }) => {
         try {
             const res = await fetch(endpoint, {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
                 body: JSON.stringify(payload)
             });
             const data = await res.json();
@@ -105,7 +108,10 @@ const SectionEditor = ({ sectionName, items, onRefresh }) => {
         try {
             const res = await fetch(`${API_BASE}/website-data/section/delete`, {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
                 body: JSON.stringify({ section: sectionName, id })
             });
             const data = await res.json();
@@ -190,7 +196,80 @@ const SectionEditor = ({ sectionName, items, onRefresh }) => {
     );
 };
 
+const Login = ({ onLogin }) => {
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState("");
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setLoading(true);
+        setError("");
+
+        try {
+            const res = await fetch(`${API_BASE}/admin/login`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email, password })
+            });
+            const data = await res.json();
+            if (data.success) {
+                onLogin(data.data.token, data.data.admin);
+            } else {
+                setError(data.message || "Login failed");
+            }
+        } catch (err) {
+            setError("Network error. Please try again.");
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    return (
+        <div className="min-h-screen bg-[#030402] flex items-center justify-center p-4 font-['VT323']">
+            <div className="w-full max-w-md bg-[#0b0b1e] border-2 border-[#ce4df0] p-8 shadow-[8px_8px_0_#ce4df0]">
+                <h2 className="text-3xl text-center text-white mb-8 font-['Press_Start_2P'] text-[#ce4df0]">Admin Login</h2>
+                {error && <div className="bg-red-500/10 border border-red-500 text-red-500 p-3 mb-4 text-center">{error}</div>}
+                <form onSubmit={handleSubmit} className="space-y-6">
+                    <div>
+                        <label className="block text-[#a9e93f] mb-2 font-['Press_Start_2P'] text-xs">Email</label>
+                        <input
+                            type="email"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            className="w-full bg-[#1a1a1a] text-white p-4 border border-[#5c6eea] focus:border-[#a9e93f] outline-none"
+                            placeholder="admin@codebug.com"
+                            required
+                        />
+                    </div>
+                    <div>
+                        <label className="block text-[#a9e93f] mb-2 font-['Press_Start_2P'] text-xs">Password</label>
+                        <input
+                            type="password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            className="w-full bg-[#1a1a1a] text-white p-4 border border-[#5c6eea] focus:border-[#a9e93f] outline-none"
+                            placeholder="password"
+                            required
+                        />
+                    </div>
+                    <button
+                        type="submit"
+                        disabled={loading}
+                        className="w-full py-4 bg-[#5c6eea] text-white font-['Press_Start_2P'] text-sm hover:bg-[#4a5bc4] transition-colors disabled:opacity-50"
+                    >
+                        {loading ? "AUTHENTICATING..." : "LOGIN >"}
+                    </button>
+                </form>
+            </div>
+        </div>
+    );
+};
+
 const Admin = () => {
+    const [token, setToken] = useState(null);
+    const [adminUser, setAdminUser] = useState(null);
     const [activeTab, setActiveTab] = useState("teams");
     const [teams, setTeams] = useState([]);
     const [websiteData, setWebsiteData] = useState({});
@@ -204,16 +283,44 @@ const Admin = () => {
     });
 
     useEffect(() => {
+        const storedToken = localStorage.getItem("adminToken");
+        const storedUser = localStorage.getItem("adminUser");
+        if (storedToken) {
+            setToken(storedToken);
+            if (storedUser) setAdminUser(JSON.parse(storedUser));
+        }
+    }, []);
+
+    useEffect(() => {
+        if (!token) return;
         if (activeTab === "teams") fetchTeams();
         else fetchWebsiteData();
-    }, [activeTab]);
+    }, [activeTab, token]);
+
+    const handleLogin = (newToken, user) => {
+        setToken(newToken);
+        setAdminUser(user);
+        localStorage.setItem("adminToken", newToken);
+        localStorage.setItem("adminUser", JSON.stringify(user));
+    };
+
+    const handleLogout = () => {
+        setToken(null);
+        setAdminUser(null);
+        localStorage.removeItem("adminToken");
+        localStorage.removeItem("adminUser");
+    };
 
     const fetchTeams = async () => {
         setLoading(true);
         try {
-            const res = await fetch(`${API_BASE}/team/get-all`, { method: "POST" });
+            const res = await fetch(`${API_BASE}/team/get-all`, {
+                method: "POST",
+                headers: { "Authorization": `Bearer ${token}` }
+            });
             const data = await res.json();
             if (data.success) setTeams(data.data);
+            else if (res.status === 401) handleLogout(); // Session expired
         } catch (err) { console.error(err); }
         finally { setLoading(false); }
     };
@@ -239,19 +346,35 @@ const Admin = () => {
         try {
             const res = await fetch(`${API_BASE}/website-data/update`, {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
                 body: JSON.stringify(detailsForm)
             });
             const data = await res.json();
             if (data.success) alert("Website details updated!");
+            else alert("Error: " + data.message);
         } catch (err) { alert("Error updating details"); }
     };
 
+    if (!token) {
+        return <Login onLogin={handleLogin} />;
+    }
+
     return (
         <div className="min-h-screen bg-[#030402] p-4 md:p-8 mt-20 font-['VT323']">
-            <h1 className="text-3xl md:text-4xl font-bold text-white mb-8 font-['Press_Start_2P'] text-center text-[#ce4df0]">
-                Admin Dashboard
-            </h1>
+            <div className="flex justify-between items-center mb-8">
+                <h1 className="text-3xl md:text-4xl font-bold text-white font-['Press_Start_2P'] text-[#ce4df0]">
+                    Admin Dashboard
+                </h1>
+                <button
+                    onClick={handleLogout}
+                    className="px-4 py-2 border border-red-500 text-red-500 hover:bg-red-500 hover:text-white font-['Press_Start_2P'] text-xs transition-colors"
+                >
+                    LOGOUT
+                </button>
+            </div>
 
             <div className="flex justify-center flex-wrap gap-4 mb-8">
                 <button
@@ -336,6 +459,7 @@ const Admin = () => {
                             sectionName={section}
                             items={websiteData[section]}
                             onRefresh={fetchWebsiteData}
+                            token={token}
                         />
                     ))}
                 </div>

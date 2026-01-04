@@ -64,14 +64,14 @@ const Hero = () => {
   };
 
   useEffect(() => {
-    const tilt = VanillaTilt.init(
-      document.querySelectorAll(".anim"),
-      {
-        max: 10,
-        speed: 400,
-      },
-      []
-    );
+    const elements = document.querySelectorAll(".anim");
+    VanillaTilt.init(elements, {
+      max: 10,
+      speed: 400,
+    });
+    return () => {
+      elements.forEach((el) => el.vanillaTilt?.destroy());
+    };
   }, []);
 
   const containerVariants = {

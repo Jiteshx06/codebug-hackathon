@@ -27,6 +27,7 @@
     "firebase": "^10.3.1",
     "framer-motion": "^12.23.26",
     "googleapis": "^126.0.1",
+    "js-cookie": "^3.0.5",
     "lottie-react": "^2.4.0",
     "mongodb": "^6.0.0",
     "ms": "^2.1.3",

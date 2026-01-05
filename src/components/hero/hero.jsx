@@ -185,9 +185,11 @@ const Hero = () => {
                 {websiteInfo.title}
               </motion.span>
               <br />
-              <motion.p variants={itemVariants} className="description">
-                {websiteInfo.short_details}
-              </motion.p>
+              <motion.p
+                variants={itemVariants}
+                className="description"
+                dangerouslySetInnerHTML={{ __html: websiteInfo.short_details }}
+              />
             </motion.div>
 
             <motion.div

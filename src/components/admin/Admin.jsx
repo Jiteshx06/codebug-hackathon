@@ -30,11 +30,7 @@ const SECTION_SCHEMAS = {
         { key: "role", label: "Role", type: "text" },
         { key: "photo_url", label: "Photo URL", type: "text" }
     ],
-    developers: [
-        { key: "name", label: "Name", type: "text" },
-        { key: "role", label: "Role", type: "text" },
-        { key: "photo_url", label: "Photo URL", type: "text" }
-    ],
+
     faqs: [
         { key: "question", label: "Question", type: "text" },
         { key: "answer", label: "Answer", type: "textarea" }
@@ -443,6 +439,14 @@ const Admin = () => {
                                 <textarea
                                     value={detailsForm.short_details}
                                     onChange={(e) => setDetailsForm({ ...detailsForm, short_details: e.target.value })}
+                                    className="w-full bg-[#1a1a1a] text-white p-3 border border-gray-600 mt-2"
+                                />
+                            </div>
+                            <div>
+                                <label className="text-[#a9e93f]">Event Date (dd/mm/yyyy)</label>
+                                <input
+                                    value={detailsForm.date_time}
+                                    onChange={(e) => setDetailsForm({ ...detailsForm, date_time: e.target.value })}
                                     className="w-full bg-[#1a1a1a] text-white p-3 border border-gray-600 mt-2"
                                 />
                             </div>

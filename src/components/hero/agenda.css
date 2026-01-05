@@ -179,23 +179,24 @@
 }
 
 .agenda-card-title {
-  font-family: "Press Start 2P", cursive;
-  font-size: 1.2vw;
+  /* font-family: "Press Start 2P", cursive; */
+  font-size: 1.5vw;
   color: white;
   margin-bottom: 1vh;
   text-align: center;
+  font-weight: 700;
 
   @media all and (max-width: 768px) and (max-height: 1024px) and (orientation: portrait) {
-    font-size: 3vw;
+    font-size: 5vw;
   }
 }
 
 .agenda-card-text {
-  font-family: "VT323", monospace;
-  font-size: 1.4vw;
+  /* font-family: "VT323", monospace; */
+  font-size: 1.2vw;
   color: #d1d5db;
   text-align: justify;
-  line-height: 1.4;
+  line-height: 1.6;
 
   @media all and (max-width: 768px) and (max-height: 1024px) and (orientation: portrait) {
     font-size: 4vw;

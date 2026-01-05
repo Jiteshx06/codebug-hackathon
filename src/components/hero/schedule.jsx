@@ -79,9 +79,10 @@ const Schedule = () => {
                 <h1 className="date">
                   <div>{item.day}</div>
                 </h1>
-                <p className="container-description">
-                  {item.details}
-                </p>
+                <p
+                  className="container-description"
+                  dangerouslySetInnerHTML={{ __html: item.details }}
+                />
                 <span className="circle"></span>
               </motion.div>
             ))}
@@ -117,9 +118,10 @@ const Schedule = () => {
                 <h2 className="date-mobile">
                   <div>{item.day}</div>
                 </h2>
-                <p className="container-description-mobile">
-                  {item.details}
-                </p>
+                <p
+                  className="container-description-mobile"
+                  dangerouslySetInnerHTML={{ __html: item.details }}
+                />
                 <span className="circle-mobile"></span>
               </motion.div>
             ))}

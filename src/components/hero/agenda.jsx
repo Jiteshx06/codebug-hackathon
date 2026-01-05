@@ -77,7 +77,10 @@ const Agenda = () => {
                 whileHover={{ scale: 1.05, transition: { duration: 0.2 } }}
               >
                 <div className="agenda-card-title">{item.title}</div>
-                <div className="agenda-card-text">{item.details}</div>
+                <div
+                  className="agenda-card-text"
+                  dangerouslySetInnerHTML={{ __html: item.details }}
+                />
               </motion.div>
             ))}
           </motion.div>

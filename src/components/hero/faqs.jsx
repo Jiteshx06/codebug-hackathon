@@ -69,9 +69,10 @@ const faqs = () => {
                   className="faqs-arrow"
                 />
               </h1>
-              <p className="faqs-content-description">
-                {item.answer}
-              </p>
+              <p
+                className="faqs-content-description"
+                dangerouslySetInnerHTML={{ __html: item.answer }}
+              />
             </div>
           ))}
         </div>

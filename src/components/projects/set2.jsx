@@ -3,7 +3,6 @@ import "./projects.css";
 import ReactGA from "react-ga";
 import { motion, AnimatePresence } from "framer-motion";
 import PageWrapper from "../ui/PageWrapper";
-import { ReactComponent as ArrowRightWhite } from "../../assets/arrow-right-white.svg";
 
 const ProjectCard = ({ title, description, isOpen, onClick }) => {
   return (
@@ -63,11 +62,28 @@ const ProjectCard = ({ title, description, isOpen, onClick }) => {
 };
 
 const Set2 = () => {
+  const [projects, setProjects] = useState([]);
+  const [theme, setTheme] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [activeId, setActiveId] = useState(null);
+
   useEffect(() => {
     document.title = "Projects - Set 2";
+    fetch('https://codebug-backend.vercel.app/api/problem-statements/2')
+      .then(res => res.json())
+      .then(data => {
+        if (data.success && data.data) {
+          setProjects(data.data.ps || []);
+          setTheme(data.data.theme || "");
+        }
+        setLoading(false);
+      })
+      .catch(err => {
+        console.error(err);
+        setLoading(false);
+      });
   }, []);
 
-  const [activeId, setActiveId] = useState(null);
 
   const handleCardClick = (id) => {
     ReactGA.event({
@@ -77,94 +93,6 @@ const Set2 = () => {
     });
     setActiveId(activeId === id ? null : id);
   };
-
-  const projects = [
-    {
-      id: 1,
-      title: "Sustainable Urban Mobility",
-      description: "Develop an application or system that addresses the challenges of urban transportation, promoting sustainable alternatives such as cycling, walking, or public transport."
-    },
-    {
-      id: 2,
-      title: "AI Healthcare Triage",
-      description: "Create an AI-powered platform that can assess and prioritize patient symptoms to help healthcare professionals manage the patient load efficiently during emergencies."
-    },
-    {
-      id: 3,
-      title: "Inclusive Education Tool",
-      description: "Design an educational tool or application that makes learning more accessible to differently-abled individuals or those with learning difficulties."
-    },
-    {
-      id: 4,
-      title: "Waste & Recycling Opt",
-      description: "Develop an intelligent system that optimizes waste collection and recycling processes in urban areas, optimizing routes and incentivizing citizens."
-    },
-    {
-      id: 5,
-      title: "IoT Security Solution",
-      description: "Build a security solution to protect Internet of Things (IoT) devices from potential threats and vulnerabilities, ensuring data privacy and integrity."
-    },
-    {
-      id: 6,
-      title: "Disaster Response Platform",
-      description: "Create a platform that enhances disaster preparedness and response efforts, enabling efficient coordination between emergency responders and affected communities."
-    },
-    {
-      id: 7,
-      title: "Personalized Mental Health",
-      description: "Design an app or service that offers personalized mental health support based on individual needs, providing resources and access to professional help."
-    },
-    {
-      id: 8,
-      title: "Fake News Detection",
-      description: "Develop an AI system capable of detecting and classifying fake news articles or misinformation spread across social media, providing reliable fact-checking."
-    },
-    {
-      id: 9,
-      title: "Food Waste Reduction",
-      description: "Create a solution that helps reduce food waste in households or businesses, such as a smart inventory system or a donation platform."
-    },
-    {
-      id: 10,
-      title: "Eco Smart Home",
-      description: "Design a smart home automation system that minimizes energy consumption and promotes sustainable practices through intelligent control of appliances."
-    },
-    {
-      id: 11,
-      title: "Tech-Driven Education",
-      description: "Create an innovative educational platform that offers personalized learning experiences, interactive content, and tools for virtual classrooms."
-    },
-    {
-      id: 12,
-      title: "MentalWellness App",
-      description: "Develop a mental health app that provides users with resources for stress management, mindfulness exercises, and access to virtual therapy sessions."
-    },
-    {
-      id: 13,
-      title: "IoT Privacy Platform",
-      description: "Build a security platform that safeguards IoT devices from cyber threats, ensuring data privacy and secure communication."
-    },
-    {
-      id: 14,
-      title: "Voice Prescription",
-      description: "Design an app to write formatted prescriptions based on doctor dictation, ensuring HIPAA compliance and direct patient sharing."
-    },
-    {
-      id: 15,
-      title: "AI Crop Identifier",
-      description: "Develop a mobile app that identifies crops from field photos, storing geolocation data for export or analysis."
-    },
-    {
-      id: 16,
-      title: "Portable RCS Measure",
-      description: "Develop a portable Radar Cross Section measuring device capable of independent operation from multiple platforms (Ship, UAV, etc)."
-    },
-    {
-      id: 17,
-      title: "Interactive Learning",
-      description: "Create an innovative educational platform that offers personalized learning experiences, interactive content, and tools for teachers."
-    }
-  ];
 
   return (
     <PageWrapper className="pt-24 pb-12">
@@ -177,22 +105,35 @@ const Set2 = () => {
           <h1 className="text-[35px] md:text-[50px] text-[#ce4df0] font-['Press_Start_2P'] drop-shadow-[4px_4px_0_#5c6eea] mb-4">
             Projects - Set 2
           </h1>
+          {theme && (
+            <p className="text-white font-['VT323'] text-2xl uppercase tracking-widest mb-2">
+              THEME: <span className="text-[#a9e93f]">{theme}</span>
+            </p>
+          )}
           <p className="projects-disclaimer text-[#a9e93f] font-['Outfit'] text-xl tracking-wider">
             OWN/UNIQUE PROBLEM STATEMENTS ARE ALSO WELCOMED
           </p>
         </motion.div>
 
+        {loading && (
+          <div className="text-center text-white font-['Press_Start_2P'] animate-pulse">Loading problems...</div>
+        )}
+
+        {!loading && projects.length === 0 && (
+          <div className="text-center text-gray-500 font-['Outfit']">No problem statements found.</div>
+        )}
+
         <motion.div
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
           layout
         >
-          {projects.map((project) => (
+          {projects.map((project, index) => (
             <ProjectCard
-              key={project.id}
+              key={project._id || index}
               title={project.title}
-              description={project.description}
-              isOpen={activeId === project.id}
-              onClick={() => handleCardClick(project.id)}
+              description={project.details}
+              isOpen={activeId === (project._id || index)}
+              onClick={() => handleCardClick(project._id || index)}
             />
           ))}
         </motion.div>

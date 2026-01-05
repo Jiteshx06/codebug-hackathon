@@ -1,11 +1,26 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import "./guidelines.css";
 import { motion } from "framer-motion";
 import PageWrapper from "../ui/PageWrapper";
 
-const guidelines = () => {
+const Guidelines = () => {
+  const [guidelinesData, setGuidelinesData] = useState([]);
+  const [loading, setLoading] = useState(true);
+
   useEffect(() => {
     document.title = "Guidelines";
+    fetch('https://codebug-backend.vercel.app/api/guidelines')
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          setGuidelinesData(data.data);
+        }
+        setLoading(false);
+      })
+      .catch(err => {
+        console.error(err);
+        setLoading(false);
+      });
   }, []);
 
   const containerVariants = {
@@ -25,51 +40,7 @@ const guidelines = () => {
     },
   };
 
-  const guidelinePoints = [
-    {
-      title: "Team Structure",
-      icon: "👥",
-      points: [
-        "The teams should have exactly 4 members.",
-        "Code of conduct is strictly monitored. Uncivilized behavior leads to immediate team disqualification. 🚫"
-      ]
-    },
-    {
-      title: "Deadlines",
-      icon: "⏰",
-      points: [
-        "Last date for team registration: 16th February 2025.",
-        "Last date for Round 1 submission: 24th February 2025.",
-        "PPT submission deadline: 20th Feb 2025."
-      ]
-    },
-    {
-      title: "Project Rules",
-      icon: "🚀",
-      points: [
-        "The project must be unique and unpublished in any journals or competitions.",
-        "Technical and physical requirements must be brought by the team. No assistance provided. ⚙️"
-      ]
-    },
-    {
-      title: "Rounds & Fees",
-      icon: "🏆",
-      points: [
-        "Round 1: Offline presentation (7 min present + 3 min Q&A). Free for registered teams.",
-        "Top 10 teams shortlisted for Round 2. Participation fee: ₹500 per team.",
-        "Shortlisted teams announced via email."
-      ]
-    },
-    {
-      title: "The Finale",
-      icon: "📍",
-      points: [
-        "Finale held at Sahyog College, Thane (near Talavpali).",
-        "Teams must present clearly and organized. 🗣️",
-        "Bring your own extension boads. Network will be provided. 🔌"
-      ]
-    }
-  ];
+  const icons = ['👥', '⏰', '🚀', '🏆', '📍', '💡', '📝', '⚡', '🔥'];
 
   return (
     <PageWrapper className="pt-24 pb-12 min-h-screen">
@@ -94,9 +65,17 @@ const guidelines = () => {
           animate="visible"
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
         >
-          {guidelinePoints.map((section, index) => (
+          {loading && (
+            <div className="col-span-full text-center text-white font-['Press_Start_2P'] animate-pulse">Loading guidelines...</div>
+          )}
+
+          {!loading && guidelinesData.length === 0 && (
+            <div className="col-span-full text-center text-gray-500 font-['Outfit']">No guidelines available.</div>
+          )}
+
+          {!loading && guidelinesData.map((section, index) => (
             <motion.div
-              key={index}
+              key={section._id || index}
               variants={cardVariants}
               whileHover={{ y: -5, transition: { duration: 0.2 } }}
               className="bg-[#0b0b1e]/80 backdrop-blur-md border border-[#5c6eea] p-6 lg:p-8 relative group hover:border-[#a9e93f] transition-all duration-300 shadow-[0_4px_20px_rgba(92,110,234,0.15)] hover:shadow-[0_8px_30px_rgba(169,233,63,0.2)]"
@@ -108,14 +87,14 @@ const guidelines = () => {
               <div className="absolute bottom-0 right-0 w-2 h-2 bg-[#5c6eea] group-hover:bg-[#a9e93f] transition-colors" />
 
               <div className="flex items-center gap-4 mb-6 border-b border-white/10 pb-4">
-                <span className="text-3xl filter drop-shadow-md">{section.icon}</span>
+                <span className="text-3xl filter drop-shadow-md">{icons[index % icons.length]}</span>
                 <h2 className="text-2xl text-white font-['VT323'] tracking-wide group-hover:text-[#a9e93f] transition-colors">
                   {section.title}
                 </h2>
               </div>
 
               <ul className="space-y-4">
-                {section.points.map((point, idx) => (
+                {(Array.isArray(section.details) ? section.details : (typeof section.details === 'string' ? section.details.split('\n') : [])).map((point, idx) => (
                   <li key={idx} className="flex gap-3 text-[#e0e0e0] font-['Outfit'] text-md leading-relaxed">
                     <span className="text-[#ce4df0] mt-1.5 text-xs">➤</span>
                     <span>{point}</span>
@@ -130,4 +109,4 @@ const guidelines = () => {
   );
 };
 
-export default guidelines;
+export default Guidelines;

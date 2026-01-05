@@ -3,7 +3,6 @@ import "./projects.css";
 import ReactGA from "react-ga";
 import { motion, AnimatePresence } from "framer-motion";
 import PageWrapper from "../ui/PageWrapper";
-import { ReactComponent as ArrowRightWhite } from "../../assets/arrow-right-white.svg"; // Assuming you have this accessible
 
 const ProjectCard = ({ title, description, isOpen, onClick }) => {
   return (
@@ -63,11 +62,28 @@ const ProjectCard = ({ title, description, isOpen, onClick }) => {
 };
 
 const Set1 = () => {
+  const [projects, setProjects] = useState([]);
+  const [theme, setTheme] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [activeId, setActiveId] = useState(null);
+
   useEffect(() => {
     document.title = "Projects - Set 1";
+    fetch('https://codebug-backend.vercel.app/api/problem-statements/1')
+      .then(res => res.json())
+      .then(data => {
+        if (data.success && data.data) {
+          setProjects(data.data.ps || []);
+          setTheme(data.data.theme || "");
+        }
+        setLoading(false);
+      })
+      .catch(err => {
+        console.error(err);
+        setLoading(false);
+      });
   }, []);
 
-  const [activeId, setActiveId] = useState(null);
 
   const handleCardClick = (id) => {
     ReactGA.event({
@@ -77,94 +93,6 @@ const Set1 = () => {
     });
     setActiveId(activeId === id ? null : id);
   };
-
-  const projects = [
-    {
-      id: 1,
-      title: "Elderly Care",
-      description: "Develop a user-friendly device or system that helps elderly individuals with medication reminders, fall detection, activity tracking, and social interaction."
-    },
-    {
-      id: 2,
-      title: "Energy Conservation",
-      description: "Develop a smart energy monitoring and management system for homes or businesses that optimizes power consumption, identifies wastage, and encourages energy-saving behaviour."
-    },
-    {
-      id: 3,
-      title: "Traffic Management",
-      description: "Design a smart traffic management system that uses real-time data from cameras, sensors, and vehicle-to-vehicle communication to optimize traffic flow and reduce congestion."
-    },
-    {
-      id: 4,
-      title: "Waste Management and Recycling",
-      description: "Develop an intelligent system that optimizes waste collection and recycling processes in urban areas. The solution could include real-time data analysis, route optimization, and incentivizing citizens."
-    },
-    {
-      id: 5,
-      title: "Cybersecurity for IoT",
-      description: "Build a security solution to protect Internet of Things (IoT) devices from potential threats and vulnerabilities. The solution should ensure data privacy, integrity, and device authentication."
-    },
-    {
-      id: 6,
-      title: "Smart Home Innovation",
-      description: "Develop a cost-effective and energy-efficient smart home system that integrates various devices (lights, thermostat, security, etc.) and can be controlled through a single platform or using voice commands."
-    },
-    {
-      id: 7,
-      title: "Healthcare Tech",
-      description: "Design a wearable device that monitors vital signs (heart rate, blood pressure, oxygen levels) accurately and in real-time, transmitting data to healthcare professionals or loved ones."
-    },
-    {
-      id: 8,
-      title: "Agricultural Automation",
-      description: "Build an automated system that optimizes irrigation, fertilization, and pest control in a greenhouse or field, utilizing sensors and actuators for better crop yield and resource efficiency."
-    },
-    {
-      id: 9,
-      title: "Assistive Technology",
-      description: "Develop a device or solution that aids individuals with disabilities, such as a wearable for visually impaired people that provides realtime navigation assistance or a device that enhances communication."
-    },
-    {
-      id: 10,
-      title: "Transportation & Logistics",
-      description: "Prototype of a Solar Powered IOT Device with the ability to connect to a smart network to be used in Geo Tagging of Physical Assets Created under CSR."
-    },
-    {
-      id: 11,
-      title: "Mental Health Support",
-      description: "Develop a mental health device that provides users with resources for stress management, mindfulness exercises, and access to virtual therapy sessions."
-    },
-    {
-      id: 12,
-      title: "Disaster Management",
-      description: "Suggest and develop an innovative approach for redeveloping the centralized sewage treatment plants and help the city managers to better adopt decentralized approaches and ensure water resources through reuse."
-    },
-    {
-      id: 13,
-      title: "Fire suppressant",
-      description: "A material which can be installed in the confined spaces of a submarine there by suppressing a fire in the initial stages only. The material should be available in multiple options such as pads."
-    },
-    {
-      id: 14,
-      title: "Urban Mobility",
-      description: "Develop an application or system that addresses the challenges of urban transportation, promoting sustainable alternatives such as cycling, walking, or public transport."
-    },
-    {
-      id: 15,
-      title: "Smart Firefighting",
-      description: "Design add-on smart features to the existing Breathing Apparatus (BA) sets to monitor parameters such as pressure, breathing rate and time remaining."
-    },
-    {
-      id: 16,
-      title: "Wildlife Conservation",
-      description: "Build a wildlife tracking and monitoring system using GPS, sensors, and cameras to gather data on animal behaviour and habitat, aiding in conservation efforts."
-    },
-    {
-      id: 17,
-      title: "Sustainable Transportation",
-      description: "Make a prototype for an efficient and eco-friendly transportation system, like a solar-powered electric vehicle charging station or an electric bike charge sharing technique."
-    }
-  ];
 
   return (
     <PageWrapper className="pt-24 pb-12">
@@ -177,22 +105,35 @@ const Set1 = () => {
           <h1 className="text-[35px] md:text-[50px] text-[#ce4df0] font-['Press_Start_2P'] drop-shadow-[4px_4px_0_#5c6eea] mb-4">
             Projects - Set 1
           </h1>
+          {theme && (
+            <p className="text-white font-['VT323'] text-2xl uppercase tracking-widest mb-2">
+              THEME: <span className="text-[#a9e93f]">{theme}</span>
+            </p>
+          )}
           <p className="projects-disclaimer text-[#a9e93f] font-['Outfit'] text-xl tracking-wider">
             OWN/UNIQUE PROBLEM STATEMENTS ARE ALSO WELCOMED
           </p>
         </motion.div>
 
+        {loading && (
+          <div className="text-center text-white font-['Press_Start_2P'] animate-pulse">Loading problems...</div>
+        )}
+
+        {!loading && projects.length === 0 && (
+          <div className="text-center text-gray-500 font-['Outfit']">No problem statements found.</div>
+        )}
+
         <motion.div
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
           layout
         >
-          {projects.map((project) => (
+          {projects.map((project, index) => (
             <ProjectCard
-              key={project.id}
+              key={project._id || index}
               title={project.title}
-              description={project.description}
-              isOpen={activeId === project.id}
-              onClick={() => handleCardClick(project.id)}
+              description={project.details}
+              isOpen={activeId === (project._id || index)}
+              onClick={() => handleCardClick(project._id || index)}
             />
           ))}
         </motion.div>

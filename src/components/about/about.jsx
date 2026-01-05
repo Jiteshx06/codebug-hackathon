@@ -22,13 +22,14 @@ const About = () => {
     fetch('https://codebug-backend.vercel.app/api/about-us')
       .then(res => res.json())
       .then(data => {
+        console.log("About Us Data:", data);
         if (data.success) {
           setAboutData(data.data);
         }
         setLoading(false);
       })
       .catch(err => {
-        console.error(err);
+        console.error("About Us Error:", err);
         setLoading(false);
       });
   }, []);
@@ -71,10 +72,6 @@ const About = () => {
         {/* Content Grid */}
         <motion.div
           className="grid grid-cols-1 gap-16 md:gap-24"
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
         >
           {loading && (
             <div className="text-center text-white font-['Press_Start_2P'] animate-pulse">Loading content...</div>
@@ -88,7 +85,7 @@ const About = () => {
             const isEven = index % 2 === 0;
 
             return (
-              <motion.div key={item._id} variants={fadeIn} className="relative group">
+              <motion.div key={item._id} className="relative group">
                 <div className={`absolute -inset-1 bg-gradient-to-${isEven ? 'r' : 'l'} from-[#ce4df0] to-[#5c6eea] rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-1000`}></div>
                 <div className="relative bg-[#0b0b1e]/90 backdrop-blur-xl border border-white/10 rounded-2xl p-8 md:p-12 overflow-hidden">
                   <div className={`absolute top-0 ${isEven ? 'right-0' : 'left-0'} p-4 opacity-10 ${!isEven && 'transform scale-x-[-1]'}`}>

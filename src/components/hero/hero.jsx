@@ -1,15 +1,10 @@
 import "./hero.css";
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState, Suspense } from "react";
 import { useNavigate } from "react-router-dom";
 import ReactGA from "react-ga";
 import KeyboardDoubleArrowRightSharpIcon from "@mui/icons-material/KeyboardDoubleArrowRightSharp";
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import VanillaTilt from "vanilla-tilt";
-import Agenda from "./agenda";
-import Schedule from "./schedule";
-import Sponsors from "./sponsors";
-// import Coordinators from "./coordinators"; 
-import PixelSnow from "../ui/PixelSnow";
 import { Footer } from "../";
 import { ReactComponent as Calender } from "../../assets/calender.svg";
 import { ReactComponent as Info } from "../../assets/info.svg";
@@ -17,6 +12,12 @@ import { ReactComponent as Location } from "../../assets/location.svg";
 import { ReactComponent as ArrowRightWhite } from "../../assets/arrow-right-white.svg";
 import { ReactComponent as ArrowRightBlack } from "../../assets/arrow-right-black.svg";
 import CountdownTimer from "./CountdownTimer";
+
+// Lazy Load Heavy Components
+const Agenda = React.lazy(() => import("./agenda"));
+const Schedule = React.lazy(() => import("./schedule"));
+const Sponsors = React.lazy(() => import("./sponsors"));
+const PixelSnow = React.lazy(() => import("../ui/PixelSnow"));
 
 const Hero = () => {
   const [websiteInfo, setWebsiteInfo] = useState({
@@ -44,7 +45,6 @@ const Hero = () => {
   const navigate = useNavigate();
   const { scrollY } = useScroll();
   const y1 = useTransform(scrollY, [0, 500], [0, 200]);
-  // const y2 = useTransform(scrollY, [0, 500], [0, -100]);
 
   const handleRegisterClick = () => {
     ReactGA.event({
@@ -60,18 +60,32 @@ const Hero = () => {
       action: "click",
       label: `${card}`,
     });
-    window.open(`${card}`, "_self");
+    if (card.startsWith("http")) {
+      window.open(card, "_blank");
+    } else {
+      navigate(card);
+    }
   };
 
   useEffect(() => {
-    const tilt = VanillaTilt.init(
-      document.querySelectorAll(".anim"),
-      {
+    // Defer Tilt init to avoid blocking main thread on mount
+    const timeoutId = setTimeout(() => {
+      // Skip tilt on touch devices for better performance
+      if (window.matchMedia("(hover: none)").matches) return;
+
+      const elements = document.querySelectorAll(".anim");
+      VanillaTilt.init(elements, {
         max: 10,
         speed: 400,
-      },
-      []
-    );
+        gyroscope: false, // Disable gyroscope to save battery/perf on mobile if logic mistakenly runs
+      });
+    }, 1000);
+
+    return () => {
+      clearTimeout(timeoutId);
+      const elements = document.querySelectorAll(".anim");
+      elements.forEach((el) => el.vanillaTilt?.destroy());
+    };
   }, []);
 
   const containerVariants = {
@@ -110,13 +124,17 @@ const Hero = () => {
             zIndex: -1,
           }}
         >
-          <PixelSnow color="#5c6eea" />
+          <Suspense fallback={null}>
+            {/* Even more delayed rendering for heavy visual effects */}
+            <PixelSnow color="#5c6eea" />
+          </Suspense>
         </div>
 
         {/* Decorative GIFs */}
         <img
           src="/gifs/rabbit.gif"
           alt="Pixel Rabbit"
+          loading="lazy"
           style={{
             position: 'absolute',
             top: '8%',
@@ -128,14 +146,13 @@ const Hero = () => {
           }}
         />
 
-
-
         <div className="tag-hero-mobile" style={{ opacity: 0, pointerEvents: 'none' }}>
           <img
             src="/images/codebug.jpg"
             alt="codebug logo"
             width="40vw"
             className="hero-srm-logo"
+            loading="lazy"
           />
           <div className="tag">
             <div></div>
@@ -146,6 +163,7 @@ const Hero = () => {
             alt="sahyog logo"
             width="60vw"
             className="hero-srmvec-logo"
+            loading="lazy"
           />
         </div>
 
@@ -304,13 +322,15 @@ const Hero = () => {
         {/* -------------------------- Page 2 -------------------------- */}
       </div>
       <div className="content-background">
-        <Agenda />
-        <div className="bg-sep"></div>
-        <Schedule />
-        <div className="bg-sep"></div>
-        <Sponsors />
-        <div className="bg-sep"></div>
-        <Footer />
+        <Suspense fallback={<div className="h-screen"></div>}>
+          <Agenda />
+          <div className="bg-sep"></div>
+          <Schedule />
+          <div className="bg-sep"></div>
+          <Sponsors />
+          <div className="bg-sep"></div>
+          <Footer />
+        </Suspense>
       </div>
     </React.Fragment>
   );

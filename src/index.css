@@ -158,18 +158,7 @@ p {
   background-size: cover;
   opacity: 0.5;
   background-image: url("/images/bg4.webp");
-  animation: hue 5s linear infinite;
   top: -1vh;
-}
-
-@keyframes hue {
-  0% {
-    filter: hue-rotate(0deg);
-  }
-
-  100% {
-    filter: hue-rotate(360deg);
-  }
 }
 
 .guidelines-bg {

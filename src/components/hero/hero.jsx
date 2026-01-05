@@ -276,9 +276,7 @@ const Hero = () => {
               <p className="text8" onClick={() => handleCardClicks("/set1")}>
                 Collection 1 <ArrowRightBlack className="arrow-right-icon" />
               </p>
-              <p className="text9" onClick={() => handleCardClicks("/set2")}>
-                Collection 2 <ArrowRightBlack className="arrow-right-icon" />
-              </p>
+
             </motion.div>
             {/* -------------------------- Column 4  ---------------------------------- */}
             <motion.div

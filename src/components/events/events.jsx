@@ -86,7 +86,7 @@ const events = () => {
               animate={{ opacity: 1, x: 0, rotateY: 0 }}
               exit={{ opacity: 0, x: -20, rotateY: 10 }}
               transition={{ duration: 0.4 }}
-              className="w-full bg-[#0b0b1e]/90 border-2 border-[#5c6eea] shadow-[4px_4px_0_#ce4df0] p-8 md:p-12 relative overflow-hidden"
+              className="w-full bg-[#0b0b1e]/90 border-2 border-[#5c6eea] shadow-[4px_4px_0_#ce4df0] p-6 md:p-12 relative overflow-y-auto max-h-[60vh] md:max-h-none"
             >
               {/* Decorative Corner Pixel */}
               <div className="absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 border-[#ce4df0]" />
@@ -95,7 +95,7 @@ const events = () => {
               {activeStage === "1" && (
                 <div className="space-y-6">
                   <h1 className="text-3xl md:text-4xl text-[#a9e93f] font-['Press_Start_2P'] mb-8 tracking-wide">Registration</h1>
-                  <p className="font-['VT323'] text-xl md:text-2xl text-white/90 leading-relaxed tracking-wide space-y-4">
+                  <p className="font-['Outfit'] text-xl md:text-2xl text-white/90 leading-relaxed tracking-wide space-y-4">
                     🔗 Scan the QR in the poster or search sahyog-codebug-hackathon.vercel.app and register for the event.<br /><br />
                     1️⃣ It will redirect you to the respective registration form. Kindly fill in the requested details.<br /><br />
                     2️⃣ Our registration team will contact you further upon registration.<br /><br />
@@ -114,12 +114,12 @@ const events = () => {
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
                       onClick={handleAbstract}
-                      className="bg-[#ce4df0] text-white font-['VT323'] text-xl px-4 py-2 border-2 border-white shadow-[2px_2px_0_#fff] hover:bg-[#a9e93f] hover:text-black transition-colors"
+                      className="bg-[#ce4df0] text-white font-['Outfit'] text-xl px-4 py-2 border-2 border-white shadow-[2px_2px_0_#fff] hover:bg-[#a9e93f] hover:text-black transition-colors"
                     >
                       📥 DOWNLOAD REFERENCE
                     </motion.button>
                   </div>
-                  <p className="font-['VT323'] text-xl md:text-2xl text-white/90 leading-relaxed tracking-wide">
+                  <p className="font-['Outfit'] text-xl md:text-2xl text-white/90 leading-relaxed tracking-wide">
                     📋 The problem statements are available on the home page, and it is provided at the bottom of this page as a PDF for downloading.<br /><br />
                     📝 The ppt format is given at the top right of this page as a PDF for downloading. Kindly download and use it for reference.<br /><br />
                     📄 ppt of the project must be submitted only in PDF file format.<br /><br />
@@ -131,7 +131,7 @@ const events = () => {
               {activeStage === "3" && (
                 <div className="space-y-6">
                   <h1 className="text-3xl md:text-4xl text-[#a9e93f] font-['Press_Start_2P'] mb-8 tracking-wide">Scrutinization</h1>
-                  <p className="font-['VT323'] text-xl md:text-2xl text-white/90 leading-relaxed tracking-wide">
+                  <p className="font-['Outfit'] text-xl md:text-2xl text-white/90 leading-relaxed tracking-wide">
                     🔍 The teams will be shortlisted by the judging panel on various criteria which includes the scope of the project, execution ideology, etc.<br /><br />
                     📢 The scrutinized/shortlisted teams for the final round of "CodeBug" will be announced on the 25th of Feb 2025.<br /><br />
                     💰 The Shortlisted team should proceed with their registration by completing the payment of Rs 500/- per team on or before 27th Feb 2025.<br /><br />
@@ -143,7 +143,7 @@ const events = () => {
               {activeStage === "4" && (
                 <div className="space-y-6">
                   <h1 className="text-3xl md:text-4xl text-[#a9e93f] font-['Press_Start_2P'] mb-8 tracking-wide">The Grand Finale</h1>
-                  <p className="font-['VT323'] text-xl md:text-2xl text-white/90 leading-relaxed tracking-wide">
+                  <p className="font-['Outfit'] text-xl md:text-2xl text-white/90 leading-relaxed tracking-wide">
                     🎉 The commencement of the inaugural function is scheduled at 10:00 am on the 28th of Feb 2025.<br /><br />
                     ⏱️ The "CodeBug" event will begin at 11:00 am on the 28th of Feb 2025 and will wrap up at 5:00 pm on the 1st of March 2025.<br /><br />
                     🍔🍕 The breakfast and lunch for the 28th of Feb will be provided by the organizing committee to the participants.<br /><br />

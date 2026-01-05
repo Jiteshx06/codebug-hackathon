@@ -21,7 +21,7 @@ const ProjectCard = ({ title, description, isOpen, onClick }) => {
     >
       <div className="p-6 flex flex-col h-full justify-between gap-4">
         <div className="flex justify-between items-start">
-          <h2 className={`font-['VT323'] uppercase tracking-wider leading-none transition-all duration-300
+          <h2 className={`font-['Outfit'] uppercase tracking-wider leading-none transition-all duration-300
                         ${isOpen ? 'text-3xl text-[#a9e93f]' : 'text-2xl text-white'}`}>
             {title}
           </h2>
@@ -40,7 +40,7 @@ const ProjectCard = ({ title, description, isOpen, onClick }) => {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              className="text-[#f5deb3] font-['VT323'] text-xl leading-relaxed border-t border-white/10 pt-4"
+              className="text-[#f5deb3] font-['Outfit'] text-xl leading-relaxed border-t border-white/10 pt-4"
             >
               {description}
             </motion.div>
@@ -48,7 +48,7 @@ const ProjectCard = ({ title, description, isOpen, onClick }) => {
         </AnimatePresence>
 
         {!isOpen && (
-          <p className="text-white/40 font-['VT323'] text-sm uppercase tracking-widest mt-2">
+          <p className="text-white/40 font-['Outfit'] text-sm uppercase tracking-widest mt-2">
             Click to expand
           </p>
         )}
@@ -177,7 +177,7 @@ const Set2 = () => {
           <h1 className="text-[35px] md:text-[50px] text-[#ce4df0] font-['Press_Start_2P'] drop-shadow-[4px_4px_0_#5c6eea] mb-4">
             Projects - Set 2
           </h1>
-          <p className="projects-disclaimer text-[#a9e93f] font-['VT323'] text-xl tracking-wider">
+          <p className="projects-disclaimer text-[#a9e93f] font-['Outfit'] text-xl tracking-wider">
             OWN/UNIQUE PROBLEM STATEMENTS ARE ALSO WELCOMED
           </p>
         </motion.div>

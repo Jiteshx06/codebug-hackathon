@@ -15,7 +15,7 @@ const Set2 = React.lazy(() => import("./components/projects/set2.jsx"));
 const Judges = React.lazy(() => import("./components/judges/judges.jsx"));
 const About = React.lazy(() => import("./components/about/about.jsx"));
 const Register = React.lazy(() => import("./components/register/register.jsx"));
-const Admin = React.lazy(() => import("./components/admin/Admin.jsx"));
+
 
 import ReactGA from "react-ga";
 ReactGA.initialize("K6F7N5MR4K");
@@ -106,15 +106,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
               </div>
             }
           />
-          <Route
-            path="/admin"
-            element={
-              <div>
-                <Navbar />
-                <Admin />
-              </div>
-            }
-          />
+
         </Routes>
       </Suspense>
     </BrowserRouter>

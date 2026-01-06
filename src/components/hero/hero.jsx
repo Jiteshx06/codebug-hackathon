@@ -130,20 +130,11 @@ const Hero = () => {
           </Suspense>
         </div>
 
-        {/* Decorative GIFs */}
         <img
           src="/gifs/rabbit.gif"
           alt="Pixel Rabbit"
           loading="lazy"
-          style={{
-            position: 'absolute',
-            top: '8%',
-            left: '25%',
-            width: '150px',
-            zIndex: 10,
-            imageRendering: 'pixelated',
-            transform: 'scaleX(-1)'
-          }}
+          className="hidden md:block absolute md:top-[8%] md:left-[25%] md:w-[150px] z-20 pointer-events-none image-pixelated scale-x-[-1]"
         />
 
         <div className="tag-hero-mobile" style={{ opacity: 0, pointerEvents: 'none' }}>

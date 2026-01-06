@@ -28,18 +28,12 @@ const Sponsors = () => {
         <h1 className="sponsors-title" style={{ position: 'relative' }}>
           Sponsor
           <img src="/images/rrr.webp" alt="arrow-logo" />
-          <img
-            src="/gifs/dog.gif"
-            alt="Pixel Dog"
-            style={{
-              position: 'absolute',
-              top: '-100px',
-              left: '180px',
-              width: '150px',
-              imageRendering: 'pixelated'
-            }}
-          />
         </h1>
+        <img
+          src="/gifs/roadmap_cat.gif"
+          alt="Pixel Cat"
+          className="absolute top-0 right-4 w-20 md:top-[-1vh] md:left-[40vw] md:w-[100px] pointer-events-none image-pixelated"
+        />
         <div className="sponsors-container">
           {items.length > 0 ? items.map(item => (
             <div className="sponsors-border" key={item._id} onClick={() => window.open(item.details, "_blank")}>

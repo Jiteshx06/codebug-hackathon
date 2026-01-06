@@ -272,18 +272,16 @@ const Register = () => {
                 }}
             />
 
-            {/* Decorative Pixel GIFs */}
+            {/* Decorative Pixel GIFs - Hidden on Mobile */}
             <img
                 src="/gifs/owl.gif"
                 alt="Pixel Owl"
-                className="absolute top-4 right-4 w-24 md:top-10 md:right-10 md:w-40 z-10 pointer-events-none"
-                style={{ imageRendering: "pixelated", transform: "scaleX(-1)" }}
+                className="hidden md:block absolute md:top-10 md:right-10 md:w-40 z-20 pointer-events-none image-pixelated scale-x-[-1]"
             />
             <img
                 src="/gifs/rabbit.gif"
                 alt="Pixel Rabbit"
-                className="absolute bottom-4 left-4 w-24 md:bottom-10 md:left-10 md:w-40 z-10 pointer-events-none"
-                style={{ imageRendering: "pixelated" }}
+                className="hidden md:block absolute md:bottom-10 md:left-10 md:w-40 z-20 pointer-events-none image-pixelated"
             />
 
             <AnimatePresence>

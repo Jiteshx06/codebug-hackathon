@@ -44,8 +44,7 @@ const judges = () => {
             <img
               src="/gifs/owl.gif"
               alt="Waiting..."
-              className="w-24 h-24 md:w-32 md:h-32 mt-8 opacity-80"
-              style={{ imageRendering: "pixelated" }}
+              className="hidden md:block w-32 h-32 mt-8 opacity-80 image-pixelated"
             />
           </motion.div>
         </div>

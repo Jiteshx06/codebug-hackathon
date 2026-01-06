@@ -48,19 +48,13 @@ const Agenda = () => {
           <div className="title2" style={{ position: "relative" }}>
             <img src="/images/rrr.webp" alt="arrow-logo" />
             <h1 className="title-name">Agenda</h1>
-            <img
-              src="/gifs/owl.gif"
-              alt="Pixel Owl"
-              style={{
-                position: "absolute",
-                top: "40px",
-                right: "-5px",
-                width: "150px",
-                imageRendering: "pixelated",
-                transform: "scaleX(-1)",
-              }}
-            />
           </div>
+
+          <img
+            src="/gifs/owl.gif"
+            alt="Pixel Owl"
+            className="hidden md:block absolute md:top-10 md:right-10 md:w-36 z-20 pointer-events-none image-pixelated scale-x-[-1]"
+          />
 
           <motion.div
             className="agenda-cards-row"

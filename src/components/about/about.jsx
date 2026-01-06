@@ -63,7 +63,7 @@ const About = () => {
           variants={fadeIn}
           className="text-center space-y-4"
         >
-          <h1 className="text-4xl md:text-6xl text-[#ce4df0] font-['Press_Start_2P'] drop-shadow-[4px_4px_0_#5c6eea]">
+          <h1 className="text-4xl md:text-6xl text-[#ce4df0] font-['Outfit']">
             WHO WE ARE
           </h1>
           <div className="w-24 h-1 bg-[#a9e93f] mx-auto mt-6" />
@@ -74,7 +74,7 @@ const About = () => {
           className="grid grid-cols-1 gap-16 md:gap-24"
         >
           {loading && (
-            <div className="text-center text-white font-['Press_Start_2P'] animate-pulse">Loading content...</div>
+            <div className="text-center text-white font-['Outfit'] animate-pulse">Loading content...</div>
           )}
 
           {!loading && aboutData.length === 0 && (
@@ -94,9 +94,9 @@ const About = () => {
 
                   <div className={`flex flex-col md:flex-row${!isEven ? '-reverse' : ''} gap-8 items-start`}>
                     <div className={`flex-1 space-y-6 ${!isEven ? 'text-right' : ''}`}>
-                      <h2 className={`text-2xl md:text-3xl text-[#a9e93f] font-['Press_Start_2P'] leading-tight ${item.url ? 'cursor-pointer hover:underline decoration-2 underline-offset-8' : ''}`}
+                      <h2 className={`text-2xl md:text-3xl text-[#a9e93f] font-['Outfit'] leading-tight ${item.url ? 'cursor-pointer hover:underline decoration-2 underline-offset-8' : ''}`}
                         onClick={() => item.url && handleWebClicks(item.url)}>
-                        <span className="text-white text-lg block mb-2 font-['VT323']">0{index + 1}. SECTION</span>
+                        <span className="text-white text-lg block mb-2 font-['Outfit']">0{index + 1}. SECTION</span>
                         {item.title} {item.url && '↗'}
                       </h2>
                       <p className="text-[#e0e0e0] font-['Outfit'] text-lg md:text-xl leading-relaxed whitespace-pre-wrap">

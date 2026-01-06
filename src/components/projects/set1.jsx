@@ -106,7 +106,7 @@ const Set1 = () => {
             Projects - Set 1
           </h1>
           {theme && (
-            <p className="text-white font-['VT323'] text-2xl uppercase tracking-widest mb-2">
+            <p className="text-white font-['Outfit'] text-2xl uppercase tracking-widest mb-2">
               THEME: <span className="text-[#a9e93f]">{theme}</span>
             </p>
           )}

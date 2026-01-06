@@ -51,10 +51,10 @@ const Guidelines = () => {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <h1 className="text-4xl md:text-6xl text-[#ce4df0] font-['Press_Start_2P'] drop-shadow-[4px_4px_0_#5c6eea] mb-4">
+          <h1 className="text-4xl md:text-6xl text-[#ce4df0] font-['Outfit'] mb-4">
             MISSION GUIDELINES
           </h1>
-          <p className="text-[#a9e93f] font-['VT323'] text-xl md:text-2xl tracking-widest uppercase">
+          <p className="text-[#a9e93f] font-['Outfit'] text-xl md:text-2xl tracking-widest uppercase">
             // Read Carefully Before Proceeding
           </p>
         </motion.div>
@@ -66,7 +66,7 @@ const Guidelines = () => {
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
         >
           {loading && (
-            <div className="col-span-full text-center text-white font-['Press_Start_2P'] animate-pulse">Loading guidelines...</div>
+            <div className="col-span-full text-center text-white font-['Outfit'] animate-pulse">Loading guidelines...</div>
           )}
 
           {!loading && guidelinesData.length === 0 && (
@@ -88,7 +88,7 @@ const Guidelines = () => {
 
               <div className="flex items-center gap-4 mb-6 border-b border-white/10 pb-4">
                 <span className="text-3xl filter drop-shadow-md">{icons[index % icons.length]}</span>
-                <h2 className="text-2xl text-white font-['VT323'] tracking-wide group-hover:text-[#a9e93f] transition-colors">
+                <h2 className="text-2xl text-white font-['Outfit'] tracking-wide group-hover:text-[#a9e93f] transition-colors">
                   {section.title}
                 </h2>
               </div>

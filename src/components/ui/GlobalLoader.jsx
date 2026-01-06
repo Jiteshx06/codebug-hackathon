@@ -16,7 +16,7 @@ const GlobalLoader = () => {
                     className="w-32 h-32 image-pixelated"
                     style={{ imageRendering: 'pixelated' }}
                 />
-                <h2 className="text-2xl font-['Press_Start_2P'] text-[#ce4df0] animate-pulse">
+                <h2 className="text-2xl font-['Outfit'] text-[#ce4df0] animate-pulse">
                     LOADING...
                 </h2>
                 <div className="w-64 h-4 border-2 border-[#5c6eea] p-1">

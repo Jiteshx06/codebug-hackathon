@@ -58,7 +58,7 @@ const Events = () => {
       <div className="parent-events w-full max-w-6xl mx-auto px-4 flex flex-col gap-12">
 
         {loading && (
-          <div className="text-center text-white font-['Press_Start_2P'] animate-pulse">Loading stages...</div>
+          <div className="text-center text-white font-['Outfit'] animate-pulse">Loading stages...</div>
         )}
 
         {!loading && eventsData.length > 0 && (
@@ -74,8 +74,8 @@ const Events = () => {
                       onClick={() => handleStage(stageId)}
                       whileHover={{ scale: 1.1 }}
                       whileTap={{ scale: 0.95 }}
-                      className={`cursor-pointer font-['Press_Start_2P'] text-[10px] md:text-sm px-4 py-2 transition-colors duration-300
-                                          ${activeStage === stageId ? 'text-[#a9e93f] drop-shadow-[0_0_5px_#a9e93f]' : 'text-white/60 hover:text-white'}`}
+                      className={`cursor-pointer font-['Outfit'] text-[10px] md:text-sm px-4 py-2 transition-colors duration-300
+                                          ${activeStage === stageId ? 'text-[#a9e93f]' : 'text-white/60 hover:text-white'}`}
                     >
                       Stage {stageId}
                     </motion.button>
@@ -115,7 +115,7 @@ const Events = () => {
 
                       <div className="space-y-6">
                         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-                          <h1 className="text-3xl md:text-4xl text-[#a9e93f] font-['Press_Start_2P'] tracking-wide">{item.title}</h1>
+                          <h1 className="text-3xl md:text-4xl text-[#a9e93f] font-['Outfit'] tracking-wide">{item.title}</h1>
                           {item.url && (
                             <motion.button
                               whileHover={{ scale: 1.05 }}

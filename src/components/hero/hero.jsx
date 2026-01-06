@@ -130,20 +130,11 @@ const Hero = () => {
           </Suspense>
         </div>
 
-        {/* Decorative GIFs */}
         <img
           src="/gifs/rabbit.gif"
           alt="Pixel Rabbit"
           loading="lazy"
-          style={{
-            position: 'absolute',
-            top: '8%',
-            left: '25%',
-            width: '150px',
-            zIndex: 10,
-            imageRendering: 'pixelated',
-            transform: 'scaleX(-1)'
-          }}
+          className="hidden md:block absolute md:top-[8%] md:left-[25%] md:w-[150px] z-20 pointer-events-none image-pixelated scale-x-[-1]"
         />
 
         <div className="tag-hero-mobile" style={{ opacity: 0, pointerEvents: 'none' }}>
@@ -185,9 +176,11 @@ const Hero = () => {
                 {websiteInfo.title}
               </motion.span>
               <br />
-              <motion.p variants={itemVariants} className="description">
-                {websiteInfo.short_details}
-              </motion.p>
+              <motion.p
+                variants={itemVariants}
+                className="description"
+                dangerouslySetInnerHTML={{ __html: websiteInfo.short_details }}
+              />
             </motion.div>
 
             <motion.div
@@ -274,9 +267,7 @@ const Hero = () => {
               <p className="text8" onClick={() => handleCardClicks("/set1")}>
                 Collection 1 <ArrowRightBlack className="arrow-right-icon" />
               </p>
-              <p className="text9" onClick={() => handleCardClicks("/set2")}>
-                Collection 2 <ArrowRightBlack className="arrow-right-icon" />
-              </p>
+
             </motion.div>
             {/* -------------------------- Column 4  ---------------------------------- */}
             <motion.div

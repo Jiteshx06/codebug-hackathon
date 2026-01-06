@@ -1,83 +1,112 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import "./guidelines.css";
 import { motion } from "framer-motion";
 import PageWrapper from "../ui/PageWrapper";
 
-const guidelines = () => {
+const Guidelines = () => {
+  const [guidelinesData, setGuidelinesData] = useState([]);
+  const [loading, setLoading] = useState(true);
+
   useEffect(() => {
     document.title = "Guidelines";
+    fetch('https://codebug-backend.vercel.app/api/guidelines')
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          setGuidelinesData(data.data);
+        }
+        setLoading(false);
+      })
+      .catch(err => {
+        console.error(err);
+        setLoading(false);
+      });
   }, []);
 
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
+      transition: { staggerChildren: 0.15 },
     },
   };
 
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
+  const cardVariants = {
+    hidden: { y: 30, opacity: 0 },
     visible: {
       y: 0,
       opacity: 1,
-      transition: {
-        type: "spring",
-        stiffness: 100,
-        damping: 10,
-      },
+      transition: { type: "spring", stiffness: 50, damping: 15 },
     },
   };
 
+  const icons = ['👥', '⏰', '🚀', '🏆', '📍', '💡', '📝', '⚡', '🔥'];
+
   return (
-    <PageWrapper className="pt-24 pb-12">
-      <div className="parent-guidelines flex flex-col items-center justify-center w-full max-w-[90%] mx-auto">
+    <PageWrapper className="pt-24 pb-12 min-h-screen">
+      <div className="w-full max-w-7xl mx-auto px-4 md:px-8">
         <motion.div
           initial={{ y: -50, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.8, type: "spring" }}
-          className="guidelines-title text-[40px] md:text-[60px] text-[#ce4df0] mb-12 text-center font-['Press_Start_2P']"
-          style={{ textShadow: "4px 4px 0px #5c6eea" }}
+          transition={{ duration: 0.8 }}
+          className="text-center mb-16"
         >
-          Guidelines
+          <h1 className="text-4xl md:text-6xl text-[#ce4df0] font-['Outfit'] mb-4">
+            MISSION GUIDELINES
+          </h1>
+          <p className="text-[#a9e93f] font-['Outfit'] text-xl md:text-2xl tracking-widest uppercase">
+            // Read Carefully Before Proceeding
+          </p>
         </motion.div>
 
         <motion.div
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="guidelines-container w-full flex flex-col md:flex-row gap-8 justify-center items-stretch"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
         >
-          {/* Left Column */}
-          <motion.div variants={itemVariants} className="guidelines-card bg-[#0b0b1e] border-2 border-[#5c6eea] p-6 rounded-none shadow-[4px_4px_0_#ce4df0] flex-1 min-w-[300px]">
-            <ul className="space-y-6 text-[#f5deb3] leading-relaxed text-[16px] md:text-[20px] font-['VT323'] tracking-wider list-none">
-              <li>1. The teams should have 4 members</li>
-              <li>2. The last date for team registration is 16th February 2025. ⏰🗓️</li>
-              <li>3. The last date for Round 1 submission is 24th February 2025. 📄🗓️</li>
-              <li>4. The project should be unique and shouldn't have ever been published in any other journals or competitions. 🚀🔍</li>
-              <li>5. The first phase is an offline presentation round where students get 10 minutes—7 minutes for the presentation and 3 minutes for technical questions and Q&A. 💬🕒</li>
-              <li>6. Code of conduct is strictly monitored, and any case of uncivilized behavior will result in the whole team's disqualification. 🚫🙅‍♂️❌</li>
-            </ul>
-          </motion.div>
+          {loading && (
+            <div className="col-span-full text-center text-white font-['Outfit'] animate-pulse">Loading guidelines...</div>
+          )}
 
-          {/* Right Column */}
-          <motion.div variants={itemVariants} className="guidelines-card bg-[#0b0b1e] border-2 border-[#5c6eea] p-6 rounded-none shadow-[4px_4px_0_#ce4df0] flex-1 min-w-[300px]">
-            <ul className="space-y-6 text-[#f5deb3] leading-relaxed text-[16px] md:text-[20px] font-['VT323'] tracking-wider list-none">
-              <li>8. The round 1 is completely free for all teams that have registered on or before the 16th February 2025. 🆓🗓️</li>
-              <li>9. The shortlisted/scrutinized teams for the finale of "CodeBug" will be announced through email.</li>
-              <li>10. Only the top 10 teams will be shortlisted for Round 2. A participation fee of ₹500 per team is required for this round. 📣🏁🕐</li>
-              <li>11. The finale round will be offline and held at our Sahyog College Thane, jambhli naka near by talavpali, Thane Maharashtra. 🏛️📍</li>
-              <li>13. Students have to bring there own extention board and Network will be provided to all teams prior to the commencement of the event. 🔌📝</li>
-              <li>14. All technical and physical requirements for the projects should be brought by the team only, and no assistance will be provided in this case. ⚙️🛠️🚫</li>
-              <li>15. Teams must present their projects in a clear and organized manner during the finale, ensuring effective communication of their ideas. 🗣️📊</li>
-            </ul>
-          </motion.div>
+          {!loading && guidelinesData.length === 0 && (
+            <div className="col-span-full text-center text-gray-500 font-['Outfit']">No guidelines available.</div>
+          )}
+
+          {!loading && guidelinesData.map((section, index) => (
+            <motion.div
+              key={section._id || index}
+              variants={cardVariants}
+              whileHover={{ y: -5, transition: { duration: 0.2 } }}
+              className="bg-[#0b0b1e]/80 backdrop-blur-md border border-[#5c6eea] p-6 lg:p-8 relative group hover:border-[#a9e93f] transition-all duration-300 shadow-[0_4px_20px_rgba(92,110,234,0.15)] hover:shadow-[0_8px_30px_rgba(169,233,63,0.2)]"
+            >
+              {/* Pixel Corners */}
+              <div className="absolute top-0 left-0 w-2 h-2 bg-[#5c6eea] group-hover:bg-[#a9e93f] transition-colors" />
+              <div className="absolute top-0 right-0 w-2 h-2 bg-[#5c6eea] group-hover:bg-[#a9e93f] transition-colors" />
+              <div className="absolute bottom-0 left-0 w-2 h-2 bg-[#5c6eea] group-hover:bg-[#a9e93f] transition-colors" />
+              <div className="absolute bottom-0 right-0 w-2 h-2 bg-[#5c6eea] group-hover:bg-[#a9e93f] transition-colors" />
+
+              <div className="flex items-center gap-4 mb-6 border-b border-white/10 pb-4">
+                <span className="text-3xl filter drop-shadow-md">{icons[index % icons.length]}</span>
+                <h2 className="text-2xl text-white font-['Outfit'] tracking-wide group-hover:text-[#a9e93f] transition-colors">
+                  {section.title}
+                </h2>
+              </div>
+
+              <ul className="space-y-4">
+                {(Array.isArray(section.details) ? section.details : (typeof section.details === 'string' ? section.details.split('\n') : [])).map((point, idx) => (
+                  <li key={idx} className="flex gap-3 text-[#e0e0e0] font-['Outfit'] text-md leading-relaxed">
+                    <span className="text-[#ce4df0] mt-1.5 text-xs">➤</span>
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          ))}
         </motion.div>
       </div>
     </PageWrapper>
   );
 };
 
-export default guidelines;
+export default Guidelines;

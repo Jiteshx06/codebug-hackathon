@@ -133,13 +133,11 @@ const Navbar = () => {
             <h2 className="register">
               <p onClick={handleRegisterClick}>Register</p>
             </h2>
-            <h2 className="register">
-              <p onClick={() => navigate("/admin")}>Admin</p>
-            </h2>
+
           </div>
         </div>
-
       </div>
+
       <div className="main-navbar-mobile sticky top-0 z-50">
         <div className="parent-navbar-mobile">
           <div className="components-mobile">
@@ -154,11 +152,6 @@ const Navbar = () => {
               <h2 className="register-mobile">
                 <a onClick={() => navigate("/register")} className="cursor-pointer">
                   Register
-                </a>
-              </h2>
-              <h2 className="register-mobile">
-                <a onClick={() => navigate("/admin")} className="cursor-pointer">
-                  Admin
                 </a>
               </h2>
             </div>
@@ -189,7 +182,7 @@ const Navbar = () => {
           </div>
         </div>
       </div>
-    </React.Fragment>
+    </React.Fragment >
   );
 };
 

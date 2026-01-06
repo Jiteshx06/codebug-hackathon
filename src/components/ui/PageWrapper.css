@@ -2,5 +2,5 @@
     /* Ensure a base background color in case WebGL fails or loads late */
     background-color: #030402;
     /* Font consistency */
-    font-family: 'Press Start 2P', cursive;
+    font-family: 'Outfit', sans-serif;
 }

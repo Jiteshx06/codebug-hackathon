@@ -9,40 +9,81 @@ const CountdownTimer = () => {
         seconds: 0,
     });
 
-    const handleCountdown = () => {
-        const countDate = new Date("February 28, 2026 10:00:00").getTime();
-        const now = new Date().getTime();
-        const diff = countDate - now;
-
-        if (diff < 0) return;
-
-        const second = 1000;
-        const minute = second * 60;
-        const hour = minute * 60;
-        const day = hour * 24;
-
-        var textDay = Math.floor(diff / day);
-        var textHour = Math.floor((diff % day) / hour);
-        var textMinute = Math.floor((diff % hour) / minute);
-        var textSecond = Math.floor((diff % minute) / second);
-
-        const pad = (num) => num.toString().padStart(2, "0");
-
-        setCountdown({
-            days: pad(textDay),
-            hours: pad(textHour),
-            minutes: pad(textMinute),
-            seconds: pad(textSecond),
-        });
-    };
-
     useEffect(() => {
-        // Run once immediately
-        handleCountdown();
-        // Setup interval
-        const interval = setInterval(() => handleCountdown(), 1000);
+        let interval;
+
+        const startTimer = (targetDate) => {
+            const countDate = new Date(targetDate).getTime();
+
+            const update = () => {
+                const now = new Date().getTime();
+                const diff = countDate - now;
+
+                if (diff < 0) {
+                    setCountdown({ days: "00", hours: "00", minutes: "00", seconds: "00" });
+                    return;
+                }
+
+                const second = 1000;
+                const minute = second * 60;
+                const hour = minute * 60;
+                const day = hour * 24;
+
+                const textDay = Math.floor(diff / day);
+                const textHour = Math.floor((diff % day) / hour);
+                const textMinute = Math.floor((diff % hour) / minute);
+                const textSecond = Math.floor((diff % minute) / second);
+
+                const pad = (num) => num.toString().padStart(2, "0");
+
+                setCountdown({
+                    days: pad(textDay),
+                    hours: pad(textHour),
+                    minutes: pad(textMinute),
+                    seconds: pad(textSecond),
+                });
+            };
+
+            update(); // Run immediately
+            interval = setInterval(update, 1000);
+        };
+
+        fetch('https://codebug-backend.vercel.app/api/website-data/get', {
+            method: "POST",
+            headers: { "Content-Type": "application/json" }
+        })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success && data.data && data.data.date_time) {
+                    let targetDate = data.data.date_time;
+                    // Check if date is in dd/mm/yyyy format
+                    const ddmmyyyyRegex = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/;
+                    const match = targetDate.match(ddmmyyyyRegex);
+
+                    if (match) {
+                        const day = parseInt(match[1], 10);
+                        const month = parseInt(match[2], 10) - 1; // Month is 0-indexed
+                        const year = parseInt(match[3], 10);
+                        // Default to 10:00:00 AM as per previous hardcoded value or set to midnight
+                        // Let's set it to 10:00:00 to assume start of event
+                        const parsedDate = new Date(year, month, day, 10, 0, 0);
+                        startTimer(parsedDate);
+                    } else {
+                        // Fallback for standard ISO or other string formats
+                        startTimer(targetDate);
+                    }
+                } else {
+                    // Fallback date
+                    startTimer("February 28, 2026 10:00:00");
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                startTimer("February 28, 2026 10:00:00");
+            });
+
         return () => {
-            clearInterval(interval);
+            if (interval) clearInterval(interval);
         };
     }, []);
 

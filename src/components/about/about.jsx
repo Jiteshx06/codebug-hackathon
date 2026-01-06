@@ -1,10 +1,13 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import ReactGA from "react-ga";
 import { motion } from "framer-motion";
 import PageWrapper from "../ui/PageWrapper";
-import "./about.css"; // Keeping original CSS for specific utility classes if needed, though we override most with Tailwind
+import "./about.css";
 
 const About = () => {
+  const [aboutData, setAboutData] = useState([]);
+  const [loading, setLoading] = useState(true);
+
   const handleWebClicks = (webLink) => {
     ReactGA.event({
       category: "Button",
@@ -16,150 +19,100 @@ const About = () => {
 
   useEffect(() => {
     document.title = "About Us";
+    fetch('https://codebug-backend.vercel.app/api/about-us')
+      .then(res => res.json())
+      .then(data => {
+        console.log("About Us Data:", data);
+        if (data.success) {
+          setAboutData(data.data);
+        }
+        setLoading(false);
+      })
+      .catch(err => {
+        console.error("About Us Error:", err);
+        setLoading(false);
+      });
   }, []);
 
-  const slideLeft = {
-    hidden: { x: -100, opacity: 0 },
+  const fadeIn = {
+    hidden: { opacity: 0, y: 30 },
     visible: {
-      x: 0,
       opacity: 1,
-      transition: { duration: 0.8, type: "spring", bounce: 0.4 },
+      y: 0,
+      transition: { duration: 0.8, ease: "easeOut" },
     },
   };
 
-  const slideRight = {
-    hidden: { x: 100, opacity: 0 },
+  const staggerContainer = {
+    hidden: { opacity: 0 },
     visible: {
-      x: 0,
       opacity: 1,
-      transition: { duration: 0.8, type: "spring", bounce: 0.4 },
+      transition: { staggerChildren: 0.2 },
     },
   };
 
   return (
-    <PageWrapper className="pt-24 pb-12">
-      <div id="about" className="parent-about w-full max-w-[90%] mx-auto flex flex-col gap-20">
-        <motion.h1
-          initial={{ opacity: 0, y: -50 }}
-          whileInView={{ opacity: 1, y: 0 }}
+    <PageWrapper className="pt-24 pb-12 min-h-screen">
+      <div id="about" className="w-full max-w-7xl mx-auto px-4 md:px-8 space-y-20">
+
+        {/* Header Section */}
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
           viewport={{ once: true }}
-          transition={{ duration: 1 }}
-          className="about-title text-[40px] md:text-[60px] text-[#ce4df0] text-center font-['Press_Start_2P'] drop-shadow-[4px_4px_0_#5c6eea]"
+          variants={fadeIn}
+          className="text-center space-y-4"
         >
-          About Us
-        </motion.h1>
+          <h1 className="text-4xl md:text-6xl text-[#ce4df0] font-['Outfit']">
+            WHO WE ARE
+          </h1>
+          <div className="w-24 h-1 bg-[#a9e93f] mx-auto mt-6" />
+        </motion.div>
 
-        {/* Section 1: About Hackathon */}
-        <div className="foundation flex flex-col md:flex-row items-center gap-8">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-            variants={slideRight}
-            className="foundation-title flex-1 text-right md:text-right"
-          >
-            <h2 className="text-2xl md:text-4xl text-[#a9e93f] font-['Press_Start_2P'] border-b-4 border-[#ce4df0] inline-block pb-2 mb-4">
-              ABOUT HACKATHON
-            </h2>
-          </motion.div>
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-            variants={slideLeft}
-            className="foundation-description flex-[2] bg-[#0b0b1e]/90 border-2 border-[#5c6eea] p-6 shadow-[4px_4px_0_#ce4df0]"
-          >
-            <p className="text-[#f5deb3] font-['VT323'] text-xl md:text-2xl leading-relaxed tracking-wide text-justify">
-              Sahyog College organizes CodeBug Hackathon, a competitive coding and
-              development event where students showcase their problem-solving skills,
-              creativity, and teamwork. Participants collaborate to build
-              innovative tech solutions within a set timeframe, competing for
-              prizes and recognition. The event fosters learning, networking, and
-              hands-on experience in real-world coding challenges.
-            </p>
-          </motion.div>
-        </div>
+        {/* Content Grid */}
+        <motion.div
+          className="grid grid-cols-1 gap-16 md:gap-24"
+        >
+          {loading && (
+            <div className="text-center text-white font-['Outfit'] animate-pulse">Loading content...</div>
+          )}
 
-        {/* Section 2: About Us (Link) */}
-        <div className="srmvec flex flex-col md:flex-row-reverse items-center gap-8">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-            variants={slideLeft}
-            className="about-srmvec-title flex-1 text-left"
-            onClick={() => handleWebClicks("https://sahyogcollege.com/")}
-          >
-            <h2 className="text-2xl md:text-4xl text-[#ce4df0] font-['Press_Start_2P'] border-b-4 border-[#a9e93f] inline-block pb-2 mb-4 cursor-pointer hover:scale-105 transition-transform">
-              ABOUT US ↗
-            </h2>
-          </motion.div>
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-            variants={slideRight}
-            className="about-srmvec-description flex-[2] bg-[#0b0b1e]/90 border-2 border-[#5c6eea] p-6 shadow-[-4px_4px_0_#a9e93f]"
-          >
-            <p className="text-[#f5deb3] font-['VT323'] text-xl md:text-2xl leading-relaxed tracking-wide text-justify">
-              Sahyog College of Management Studies is a leading Hospitality,
-              Information Technology and Business Management College with over
-              20,000 students graduated and today are successful professionals in
-              their fields worldwide! Affiliated to the University of Mumbai
-              University. • Excellent placement records in world-class hotels. •
-              Academically inclined & research oriented & qualified faculty. •
-              Well-equipped computer labs & library. • Centrally located in Thane
-              vicinity. 10 minutes walking from the station. • Air-conditioned
-              classrooms with comfortable seating & audio-visual aids. •
-              Well-equipped kitchen for bakery & confectionary lab. • Awarded as
-              Best 'Hotel Management College' in Thane city by Retail in thane
-              (2018). • Sahyog College of Management Studies ranked 2nd, as the
-              best College in Thane city in Digithane event, December 2018. • Top
-              in Placement, Domestic and International.
-            </p>
-          </motion.div>
-        </div>
+          {!loading && aboutData.length === 0 && (
+            <div className="text-center text-gray-500 font-['Outfit']">No information available at the moment.</div>
+          )}
 
-        {/* Section 3: About College */}
-        <div className="csi flex flex-col md:flex-row items-center gap-8">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-            variants={slideRight}
-            className="about-csi-title flex-1 text-right"
-          >
-            <h2 className="text-2xl md:text-4xl text-[#a9e93f] font-['Press_Start_2P'] border-b-4 border-[#ce4df0] inline-block pb-2 mb-4">
-              ABOUT COLLEGE
-            </h2>
-          </motion.div>
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-            variants={slideLeft}
-            className="about-csi-description flex-[2] bg-[#0b0b1e]/90 border-2 border-[#5c6eea] p-6 shadow-[4px_4px_0_#ce4df0]"
-          >
-            <p className="text-[#f5deb3] font-['VT323'] text-xl md:text-2xl leading-relaxed tracking-wide text-justify">
-              IQAC Channelizes and encourages institutions to make efforts for
-              academic excellence by internalizing and institutionalizing quality
-              enhancement. It lays more emphasis on the participation and
-              coordination among the constituents of an institution. Further, IQAC
-              provides an opportunity for an institution to realize its strengths
-              and weakness, along with opportunities and avenues. With the prime
-              objective of Total Quality Management, IQAC enables the institution
-              to constantly evaluate the performance, growth, and development, and
-              to establish new benchmarks to scale up the excellence in quality
-              education. Hence, our institute, through IQAC is trying to
-              disseminate knowledge to the rural masses by providing a good
-              academic and educational environment. True to our goal, we are
-              working hard to inculcate social and civic responsibilities among
-              the students, as well as to provide a platform for them, to display
-              and utilize the best of their abilities and talent in nation-building.
-              In this endeavor, IQAC plays the role of a 'Torch-Bearer'.
-            </p>
-          </motion.div>
-        </div>
+          {!loading && aboutData.map((item, index) => {
+            const isEven = index % 2 === 0;
+
+            return (
+              <motion.div key={item._id} className="relative group">
+                <div className={`absolute -inset-1 bg-gradient-to-${isEven ? 'r' : 'l'} from-[#ce4df0] to-[#5c6eea] rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-1000`}></div>
+                <div className="relative bg-[#0b0b1e]/90 backdrop-blur-xl border border-white/10 rounded-2xl p-8 md:p-12 overflow-hidden">
+                  <div className={`absolute top-0 ${isEven ? 'right-0' : 'left-0'} p-4 opacity-10 ${!isEven && 'transform scale-x-[-1]'}`}>
+                    <svg width="100" height="100" viewBox="0 0 24 24" fill="white"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" /></svg>
+                  </div>
+
+                  <div className={`flex flex-col md:flex-row${!isEven ? '-reverse' : ''} gap-8 items-start`}>
+                    <div className={`flex-1 space-y-6 ${!isEven ? 'text-right' : ''}`}>
+                      <h2 className={`text-2xl md:text-3xl text-[#a9e93f] font-['Outfit'] leading-tight ${item.url ? 'cursor-pointer hover:underline decoration-2 underline-offset-8' : ''}`}
+                        onClick={() => item.url && handleWebClicks(item.url)}>
+                        <span className="text-white text-lg block mb-2 font-['Outfit']">0{index + 1}. SECTION</span>
+                        {item.title} {item.url && '↗'}
+                      </h2>
+                      <p className="text-[#e0e0e0] font-['Outfit'] text-lg md:text-xl leading-relaxed whitespace-pre-wrap">
+                        {item.details}
+                      </p>
+                    </div>
+                    <div className={`flex-shrink-0 w-full md:w-1/3 h-64 bg-black/50 rounded-xl border border-[#a9e93f]/30 flex items-center justify-center relative overflow-hidden group-hover:border-[#a9e93f] transition-colors`}>
+                      <div className="absolute inset-0 bg-[url('/images/topography.svg')] opacity-20 bg-repeat"></div>
+                      <span className="text-6xl">{index === 0 ? '🚀' : (index === 1 ? '🏛️' : (index === 2 ? '✨' : '📌'))}</span>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
+        </motion.div>
       </div>
     </PageWrapper>
   );

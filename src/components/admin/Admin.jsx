@@ -30,11 +30,7 @@ const SECTION_SCHEMAS = {
         { key: "role", label: "Role", type: "text" },
         { key: "photo_url", label: "Photo URL", type: "text" }
     ],
-    developers: [
-        { key: "name", label: "Name", type: "text" },
-        { key: "role", label: "Role", type: "text" },
-        { key: "photo_url", label: "Photo URL", type: "text" }
-    ],
+
     faqs: [
         { key: "question", label: "Question", type: "text" },
         { key: "answer", label: "Answer", type: "textarea" }
@@ -127,7 +123,7 @@ const SectionEditor = ({ sectionName, items, onRefresh, token }) => {
 
     return (
         <div className="mb-12">
-            <h3 className="text-2xl text-[#a9e93f] mb-6 capitalize font-['Press_Start_2P'] border-b-2 border-[#a9e93f] pb-2">
+            <h3 className="text-2xl text-[#a9e93f] mb-6 capitalize font-['Outfit'] border-b-2 border-[#a9e93f] pb-2">
                 {sectionName.replace('_', ' ')}
             </h3>
 
@@ -227,13 +223,13 @@ const Login = ({ onLogin }) => {
     };
 
     return (
-        <div className="min-h-screen bg-[#030402] flex items-center justify-center p-4 font-['VT323']">
+        <div className="min-h-screen bg-[#030402] flex items-center justify-center p-4 font-['Outfit']">
             <div className="w-full max-w-md bg-[#0b0b1e] border-2 border-[#ce4df0] p-8 shadow-[8px_8px_0_#ce4df0]">
-                <h2 className="text-3xl text-center text-white mb-8 font-['Press_Start_2P'] text-[#ce4df0]">Admin Login</h2>
+                <h2 className="text-3xl text-center text-white mb-8 font-['Outfit'] text-[#ce4df0]">Admin Login</h2>
                 {error && <div className="bg-red-500/10 border border-red-500 text-red-500 p-3 mb-4 text-center">{error}</div>}
                 <form onSubmit={handleSubmit} className="space-y-6">
                     <div>
-                        <label className="block text-[#a9e93f] mb-2 font-['Press_Start_2P'] text-xs">Email</label>
+                        <label className="block text-[#a9e93f] mb-2 font-['Outfit'] text-xs">Email</label>
                         <input
                             type="email"
                             value={email}
@@ -244,7 +240,7 @@ const Login = ({ onLogin }) => {
                         />
                     </div>
                     <div>
-                        <label className="block text-[#a9e93f] mb-2 font-['Press_Start_2P'] text-xs">Password</label>
+                        <label className="block text-[#a9e93f] mb-2 font-['Outfit'] text-xs">Password</label>
                         <input
                             type="password"
                             value={password}
@@ -257,7 +253,7 @@ const Login = ({ onLogin }) => {
                     <button
                         type="submit"
                         disabled={loading}
-                        className="w-full py-4 bg-[#5c6eea] text-white font-['Press_Start_2P'] text-sm hover:bg-[#4a5bc4] transition-colors disabled:opacity-50"
+                        className="w-full py-4 bg-[#5c6eea] text-white font-['Outfit'] text-sm hover:bg-[#4a5bc4] transition-colors disabled:opacity-50"
                     >
                         {loading ? "AUTHENTICATING..." : "LOGIN >"}
                     </button>
@@ -363,14 +359,14 @@ const Admin = () => {
     }
 
     return (
-        <div className="min-h-screen bg-[#030402] p-4 md:p-8 mt-20 font-['VT323']">
+        <div className="min-h-screen bg-[#030402] p-4 md:p-8 mt-20 font-['Outfit']">
             <div className="flex justify-between items-center mb-8">
-                <h1 className="text-3xl md:text-4xl font-bold text-white font-['Press_Start_2P'] text-[#ce4df0]">
+                <h1 className="text-3xl md:text-4xl font-bold text-white font-['Outfit'] text-[#ce4df0]">
                     Admin Dashboard
                 </h1>
                 <button
                     onClick={handleLogout}
-                    className="px-4 py-2 border border-red-500 text-red-500 hover:bg-red-500 hover:text-white font-['Press_Start_2P'] text-xs transition-colors"
+                    className="px-4 py-2 border border-red-500 text-red-500 hover:bg-red-500 hover:text-white font-['Outfit'] text-xs transition-colors"
                 >
                     LOGOUT
                 </button>
@@ -379,13 +375,13 @@ const Admin = () => {
             <div className="flex justify-center flex-wrap gap-4 mb-8">
                 <button
                     onClick={() => setActiveTab("teams")}
-                    className={`px-6 py-3 border-2 ${activeTab === "teams" ? "bg-[#5c6eea] border-white text-white shadow-[4px_4px_0_white]" : "bg-black border-[#5c6eea] text-[#5c6eea]"} font-['Press_Start_2P'] text-xs transition-all`}
+                    className={`px-6 py-3 border-2 ${activeTab === "teams" ? "bg-[#5c6eea] border-white text-white shadow-[4px_4px_0_white]" : "bg-black border-[#5c6eea] text-[#5c6eea]"} font-['Outfit'] text-xs transition-all`}
                 >
                     Registered Teams
                 </button>
                 <button
                     onClick={() => setActiveTab("content")}
-                    className={`px-6 py-3 border-2 ${activeTab === "content" ? "bg-[#a9e93f] border-white text-black shadow-[4px_4px_0_white]" : "bg-black border-[#a9e93f] text-[#a9e93f]"} font-['Press_Start_2P'] text-xs transition-all`}
+                    className={`px-6 py-3 border-2 ${activeTab === "content" ? "bg-[#a9e93f] border-white text-black shadow-[4px_4px_0_white]" : "bg-black border-[#a9e93f] text-[#a9e93f]"} font-['Outfit'] text-xs transition-all`}
                 >
                     Website Content
                 </button>
@@ -428,7 +424,7 @@ const Admin = () => {
                 <div className="max-w-5xl mx-auto">
                     {/* General Details */}
                     <div className="bg-[#0b0b1e] border-2 border-white p-6 mb-12 shadow-[8px_8px_0_white]">
-                        <h3 className="text-2xl text-white mb-6 font-['Press_Start_2P']">General Info</h3>
+                        <h3 className="text-2xl text-white mb-6 font-['Outfit']">General Info</h3>
                         <div className="grid gap-4">
                             <div>
                                 <label className="text-[#a9e93f]">Event Title</label>
@@ -443,6 +439,14 @@ const Admin = () => {
                                 <textarea
                                     value={detailsForm.short_details}
                                     onChange={(e) => setDetailsForm({ ...detailsForm, short_details: e.target.value })}
+                                    className="w-full bg-[#1a1a1a] text-white p-3 border border-gray-600 mt-2"
+                                />
+                            </div>
+                            <div>
+                                <label className="text-[#a9e93f]">Event Date (dd/mm/yyyy)</label>
+                                <input
+                                    value={detailsForm.date_time}
+                                    onChange={(e) => setDetailsForm({ ...detailsForm, date_time: e.target.value })}
                                     className="w-full bg-[#1a1a1a] text-white p-3 border border-gray-600 mt-2"
                                 />
                             </div>

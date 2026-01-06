@@ -1,5 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=VT323&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
 
 @import "tailwindcss/base";
 @import "tailwindcss/components";
@@ -29,17 +28,9 @@
   display: swap;
 }
 
-@font-face {
-  font-family: blanka;
-  src: url(/fonts/blanka.otf);
-  display: swap;
-}
 
-@font-face {
-  font-family: technology;
-  src: url(/fonts/technology/Technology.ttf);
-  display: swap;
-}
+
+
 
 @font-face {
   font-family: zeniq;
@@ -47,35 +38,15 @@
   display: swap;
 }
 
-@font-face {
-  font-family: liger;
-  src: url(/fonts/liger.ttf);
-  display: swap;
-}
 
-@font-face {
-  font-family: acetone;
-  src: url(/fonts/acetone.ttf);
-  display: swap;
-}
 
-@font-face {
-  font-family: atomed;
-  src: url(/fonts/atomed.otf);
-  display: swap;
-}
 
-@font-face {
-  font-family: proxon;
-  src: url(/fonts/proxon.ttf);
-  display: swap;
-}
 
-@font-face {
-  font-family: corneta;
-  src: url(/fonts/corneta.ttf);
-  display: swap;
-}
+
+
+
+
+
 
 @font-face {
   font-family: disamber;
@@ -93,7 +64,7 @@ body {
 * {
   margin: 0;
   padding: 0;
-  font-family: "VT323", "Press Start 2P", monospace;
+  font-family: "Outfit", sans-serif;
   outline: none;
   -webkit-tap-highlight-color: transparent;
 }

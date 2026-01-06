@@ -1,5 +1,5 @@
 .parent {
-  font-family: "VT323", monospace;
+  font-family: "Outfit", sans-serif;
   color: white;
   padding: 1vh 1vw 1vh 1vw;
   position: sticky;
@@ -16,7 +16,7 @@
   gap: 0.5vw;
   font-weight: 600;
   font-size: 1.8vw;
-  font-family: "Press Start 2P", cursive;
+  font-family: "Outfit", sans-serif;
   cursor: pointer;
   color: #5c6eea;
 }
@@ -133,7 +133,7 @@
 }
 
 .components ul li {
-  font-family: "VT323", monospace;
+  font-family: "Outfit", sans-serif;
   letter-spacing: 2px;
   font-size: 1.5vw;
   font-weight: 500;
@@ -181,7 +181,7 @@
 
 .register {
   position: relative;
-  font-family: "VT323", monospace;
+  font-family: "Outfit", sans-serif;
   font-size: 1.5vw;
   padding: 0.5vh 1vw;
   border: 2px solid #5c6eea;
@@ -234,7 +234,7 @@
   display: flex;
   gap: 1vw;
   align-items: flex-end;
-  font-family: "Press Start 2P", cursive;
+  font-family: "Outfit", sans-serif;
   font-weight: bold;
   font-size: 4vw;
   cursor: pointer;
@@ -261,7 +261,7 @@
 }
 
 .navbar-open ul li p {
-  font-family: "VT323", monospace;
+  font-family: "Outfit", sans-serif;
   font-weight: 500;
   font-size: 5vw;
   animation: fadeNav 0.5s ease-in-out forwards;
@@ -300,7 +300,7 @@
 
 .register-mobile {
   position: relative;
-  font-family: "VT323", monospace;
+  font-family: "Outfit", sans-serif;
   font-size: 4vw;
   padding: 0vh 1vw;
   border: 2px solid #5c6eea;

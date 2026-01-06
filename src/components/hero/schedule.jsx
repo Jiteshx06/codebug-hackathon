@@ -44,18 +44,12 @@ const Schedule = () => {
           <div className="schedule-title">
             <img src="/images/rrr.webp" alt="arrow-logo" />
             Schedule
-            <img
-              src="/gifs/roadmap_cat.gif"
-              alt="Pixel Cat"
-              style={{
-                position: 'absolute',
-                top: '67vh',
-                left: '20vw',
-                width: '150px',
-                imageRendering: 'pixelated'
-              }}
-            />
           </div>
+          <img
+            src="/gifs/dog.gif"
+            alt="Pixel Dog"
+            className="absolute top-[20vh] right-4 w-20 md:top-[68vh] md:left-[15vw] md:w-[150px] pointer-events-none image-pixelated transform"
+          />
           <div className="timeline" id="timeline" ref={desktopRef}>
             {/* Static Track Line */}
             <div className="timeline-track" />
@@ -79,9 +73,10 @@ const Schedule = () => {
                 <h1 className="date">
                   <div>{item.day}</div>
                 </h1>
-                <p className="container-description">
-                  {item.details}
-                </p>
+                <p
+                  className="container-description"
+                  dangerouslySetInnerHTML={{ __html: item.details }}
+                />
                 <span className="circle"></span>
               </motion.div>
             ))}
@@ -117,9 +112,10 @@ const Schedule = () => {
                 <h2 className="date-mobile">
                   <div>{item.day}</div>
                 </h2>
-                <p className="container-description-mobile">
-                  {item.details}
-                </p>
+                <p
+                  className="container-description-mobile"
+                  dangerouslySetInnerHTML={{ __html: item.details }}
+                />
                 <span className="circle-mobile"></span>
               </motion.div>
             ))}
